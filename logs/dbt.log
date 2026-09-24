@@ -1,0 +1,75 @@
+[0m12:00:46.907961 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000244EFA12120>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000244ED5A0B90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000244F2387890>]}
+
+
+============================== 12:00:46.912810 | 56e26520-4a42-47cc-9109-0a5c4e5c50c1 ==============================
+[0m12:00:46.912810 [info ] [MainThread]: Running with dbt=1.12.5
+[0m12:00:46.913702 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\valen\\.dbt', 'use_colors': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt init global_country_intelligence_dbt', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'logs'}
+[0m12:00:46.931737 [info ] [MainThread]: Creating dbt configuration folder at C:\Users\valen\.dbt
+[0m12:00:46.935203 [debug] [MainThread]: Starter project path: C:\Users\valen\Workspace\Sandbox\global-country-intelligence-platform\.venv\Lib\site-packages\dbt\include\starter_project
+[0m12:00:46.955120 [info ] [MainThread]: Setting up your profile.
+[0m12:01:00.624395 [info ] [MainThread]: Profile global_country_intelligence_dbt written to C:\Users\valen\.dbt\profiles.yml using target's sample configuration. Once updated, you'll be able to start developing with dbt.
+[0m12:01:00.627132 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m12:01:00.627902 [info ] [MainThread]: dbt version: 1.12.5
+[0m12:01:00.628410 [info ] [MainThread]: python version: 3.14.7
+[0m12:01:00.628890 [info ] [MainThread]: python path: C:\Users\valen\Workspace\Sandbox\global-country-intelligence-platform\.venv\Scripts\python.exe
+[0m12:01:00.629411 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m12:01:00.698049 [info ] [MainThread]: Using profiles dir at C:\Users\valen\.dbt
+[0m12:01:00.699291 [info ] [MainThread]: Using profiles.yml file at C:\Users\valen\.dbt\profiles.yml
+[0m12:01:00.699968 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\valen\Workspace\Sandbox\global-country-intelligence-platform\global_country_intelligence_dbt\dbt_project.yml
+[0m12:01:00.702527 [info ] [MainThread]: adapter type: duckdb
+[0m12:01:00.703073 [info ] [MainThread]: adapter version: 1.11.0
+[0m12:01:00.820971 [info ] [MainThread]: Configuration:
+[0m12:01:00.821751 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m12:01:00.822359 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m12:01:00.822962 [info ] [MainThread]: Required dependencies:
+[0m12:01:00.823690 [debug] [MainThread]: Executing "git --help"
+[0m12:01:00.826625 [info ] [MainThread]:  - git [[31mERROR[0m]
+
+[0m12:01:00.827194 [info ] [MainThread]: Connection:
+[0m12:01:00.827998 [info ] [MainThread]:   database: dev
+[0m12:01:00.829051 [info ] [MainThread]:   schema: main
+[0m12:01:00.829813 [info ] [MainThread]:   path: dev.duckdb
+[0m12:01:00.832347 [info ] [MainThread]:   config_options: None
+[0m12:01:00.833116 [info ] [MainThread]:   extensions: None
+[0m12:01:00.833960 [info ] [MainThread]:   settings: {}
+[0m12:01:00.834386 [info ] [MainThread]:   external_root: .
+[0m12:01:00.834866 [info ] [MainThread]:   use_credential_provider: None
+[0m12:01:00.835532 [info ] [MainThread]:   attach: None
+[0m12:01:00.836214 [info ] [MainThread]:   filesystems: None
+[0m12:01:00.836876 [info ] [MainThread]:   remote: None
+[0m12:01:00.837667 [info ] [MainThread]:   plugins: None
+[0m12:01:00.838414 [info ] [MainThread]:   disable_transactions: False
+[0m12:01:00.839458 [info ] [MainThread]: Registered adapter: duckdb=1.11.0
+[0m12:01:00.984813 [debug] [MainThread]: Acquiring new duckdb connection 'debug'
+[0m12:01:01.016091 [debug] [MainThread]: Using duckdb connection "debug"
+[0m12:01:01.016376 [debug] [MainThread]: On debug: select 1 as id
+[0m12:01:01.016539 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m12:01:01.027426 [debug] [MainThread]: SQL status: OK in 0.011 seconds
+[0m12:01:01.028070 [debug] [MainThread]: On debug: Close
+[0m12:01:01.028284 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m12:01:01.028618 [info ] [MainThread]: [31m1 check failed:[0m
+[0m12:01:01.028864 [info ] [MainThread]: Error from git --help: Could not find command, ensure it is in the user's PATH and that the user has permissions to run it: "git"
+
+[0m12:01:01.029254 [info ] [MainThread]: Your new dbt project "global_country_intelligence_dbt" was created!
+Initialized new project in C:\Users\valen\Workspace\Sandbox\global-country-intelligence-platform\global_country_intelligence_dbt\global_country_intelligence_dbt
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m12:01:01.029536 [info ] [MainThread]: [31mYour profile may need adjustments. You can find the logs of `dbt debug` above[0m
+[0m12:01:01.030201 [debug] [MainThread]: Command `dbt init` succeeded at 12:01:01.030110 after 14.39 seconds
+[0m12:01:01.030593 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m12:01:01.030817 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000244F21BA8B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000244EF94E570>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000244F26656A0>]}
+[0m12:01:01.031100 [debug] [MainThread]: Flushing usage events
+[0m12:01:01.666238 [debug] [MainThread]: An error was encountered while trying to flush usage events

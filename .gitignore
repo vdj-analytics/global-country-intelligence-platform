@@ -1,0 +1,16 @@
+# Environnement virtuel
+.venv/
+venv/
+__pycache__/
+
+# Base de données DuckDB locale
+*.duckdb
+*.duckdb.wal
+
+# Fichiers de build et logs dbt
+global_country_intelligence_dbt/target/
+global_country_intelligence_dbt/dbt_packages/
+global_country_intelligence_dbt/logs/
+
+# Configuration IDE
+.vscode/
