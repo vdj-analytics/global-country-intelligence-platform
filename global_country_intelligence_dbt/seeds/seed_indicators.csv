@@ -1,0 +1,9 @@
+indicator_code,indicator_name,source,category,unit
+NY.GDP.PCAP.CD,PIB par habitant,World Bank,Économie,USD
+SP.POP.TOTL,Population totale,World Bank,Démographie,Habitants
+FP.CPI.TOTL.ZG,Inflation annuelle,World Bank,Économie,%
+SL.UEM.TOTL.ZS,Taux de chômage,World Bank,Économie,%
+EG.ELC.RNEW.ZS,Part énergie renouvelable,World Bank,Environnement,%
+nd_gain_index,Indice de résilience globale,ND-GAIN,Climat,Score (0-100)
+vulnerability_index,Indice de vulnérabilité climatique,ND-GAIN,Climat,Score (0-1)
+readiness_index,Indice de préparation climatique,ND-GAIN,Climat,Score (0-1)

@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: main
+    description: "Brut data load by Python script"
+    tables:
+      - name: raw_countries
+        description: "Brut data refering to countries"
+      - name: raw_ndgain_metrics
+        description: "Brut data with ND-GAIN indicators"
+      - name: raw_worldbank_metrics
+        description: "Brut data with World Bank indicators"

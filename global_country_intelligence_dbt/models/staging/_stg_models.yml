@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_countries
+    description: "Countries referentiel"
+    columns:
+      - name: country_code
+        description: "Country code with ISO3 format"
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_worldbank_countries
+    description: "Indicator from World Bank"
+    columns:
+      - name: country_code
+        description: "Country code with ISO3 format"
+        tests:
+          - not_null
+      - name: metric_year
+        description: "Year of the metric"
+        tests:
+          - not_null
+
+  - name: stg_ndgain_countries
+    description: "Indicator from ND-GAIN"
+    columns:
+      - name: country_code
+        description: "Country code with ISO3 format"
+        tests:
+          - not_null
+      - name: metric_year
+        description: "Year of the metric"
+        tests:
+          - not_null
+
+
+
+  
