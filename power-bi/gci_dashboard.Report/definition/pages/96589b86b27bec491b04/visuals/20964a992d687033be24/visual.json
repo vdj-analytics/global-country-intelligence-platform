@@ -1,0 +1,217 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "20964a992d687033be24",
+  "position": {
+    "x": 40.12383900928792,
+    "y": 628.60681114551073,
+    "z": 4003,
+    "height": 413.12693498452012,
+    "width": 1832.3219814241484,
+    "tabOrder": 5003
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_dates"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "dim_dates.Year",
+              "nativeQueryRef": "Year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_countries"
+                    }
+                  },
+                  "Property": "Country name"
+                }
+              },
+              "queryRef": "dim_countries.Country name",
+              "nativeQueryRef": "Country",
+              "displayName": "Country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_global_metrics"
+                    }
+                  },
+                  "Property": "Government debt per GDP value"
+                }
+              },
+              "queryRef": "fct_global_metrics.Government debt per GDP value",
+              "nativeQueryRef": "Government debt per GDP value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_global_metrics"
+                    }
+                  },
+                  "Property": "Government budget balance per GDP value"
+                }
+              },
+              "queryRef": "fct_global_metrics.Government budget balance per GDP value",
+              "nativeQueryRef": "Government budget balance per GDP value"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fct_global_metrics"
+                        }
+                      },
+                      "Property": "Unemployment rate"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fct_global_metrics.Unemployment rate)",
+              "nativeQueryRef": "Unemployment rate",
+              "displayName": "Unemployment rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_global_metrics"
+                    }
+                  },
+                  "Property": "Purchasing Power Parity rate"
+                }
+              },
+              "queryRef": "Sum(fct_global_metrics.ppp_conversion_factor)",
+              "nativeQueryRef": "Purchasing Power Parity rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_global_metrics"
+                    }
+                  },
+                  "Property": "GDP per Capita PPP"
+                }
+              },
+              "queryRef": "Sum(fct_global_metrics.GDP per Capita PPP)",
+              "nativeQueryRef": "GDP per Capita PPP"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_global_metrics"
+                    }
+                  },
+                  "Property": "Fiscal pressure per GDP value"
+                }
+              },
+              "queryRef": "fct_global_metrics.Fiscal pressure per GDP value",
+              "nativeQueryRef": "Fiscal pressure per GDP value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_global_metrics"
+                    }
+                  },
+                  "Property": "Real GDP growth rate"
+                }
+              },
+              "queryRef": "fct_global_metrics.Real GDP growth rate",
+              "nativeQueryRef": "Real GDP growth rate"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_dates"
+                  }
+                },
+                "Property": "Year"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Government debt per GDP value'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

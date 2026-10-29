@@ -6,7 +6,7 @@ with worldbank_data as (
         metric_year,
         metric_value,
         'world_bank' as source_name
-    from {{ ref('stg_worldbank_metrics')}}
+    from {{ ref('stg_worldbank_metrics')}} where indicator_code != 'GC.DOD.TOTL.GD.ZS'
 ),
 
 ndgain_data as (
@@ -20,10 +20,47 @@ ndgain_data as (
     from {{ ref('stg_ndgain_metrics')}}
 ),
 
+imf_data as (
+    select 
+        country_code,
+        indicator_code,
+        indicator_name,
+        metric_year,
+        case 
+            when indicator_code in ('LUR', 'GGXWDG_NGDP', 'GGXCNL_NGDP', 'GGR_NGDP', 'NGDP_RPCH') then metric_value / 100.0
+            else metric_value
+        end as metric_value,
+        'imf' as source_name
+    from {{ ref('stg_imf_metrics')}}
+    where indicator_code in ('GGXWDG_NGDP', 'LUR', 'GGXCNL_NGDP', 'GGR_NGDP', 'NGDP_RPCH')
+        and country_code not like 'G%'
+        and country_code not like 'GX%'
+        and country_code not like 'TWN'
+),
+
+mapping_country as (
+    select * 
+    from {{ ref('seed_country_mapping') }}
+),
+
+imf_data_corrected as (
+    select 
+        coalesce(mc.standard_iso3, imd.country_code) as country_code,
+        imd.indicator_code,
+        imd.indicator_name,
+        imd.metric_year,
+        imd.metric_value,
+        imd.source_name
+    from imf_data imd 
+    left join mapping_country mc on imd.country_code = mc.imf_country_code
+),
+
 join_data as (
     select * from worldbank_data
         union all
     select * from ndgain_data
+        union all
+    select * from imf_data_corrected
 )
 
 select * from join_data

@@ -3,7 +3,7 @@
 with source_data as (
 
     select * 
-    from {{ source('raw', 'raw_ndgain_metrics')}}
+    from {{ source('raw', 'raw_worldbank_metrics')}}
 
 ),
 

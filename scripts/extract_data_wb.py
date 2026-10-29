@@ -13,15 +13,15 @@ YEAR_END = datetime.datetime.now().year
 # Mapping : Code Banque Mondiale -> Nom métier / Code interne
 INDICATORS = {
     # 1. Économie & Finances publiques
-    "NY.GDP.PCAP.PP.CD": "gdp_per_capita_ppp",
+    "NY.GDP.PCAP.PP.CD": "gdp_per_capita_ppp", # gdp_per_capita_ppp
     "GC.DOD.TOTL.GD.ZS": "central_govt_debt_gdp",
     "GC.BAL.CASH.GD.ZS": "cash_surplus_deficit_gdp",
-    "PA.NUS.PPP": "ppp_conversion_factor",
+    "PA.NUS.PPP": "ppp_conversion_factor", # ppp_conversion_factor
     "IC.TAX.TOTL.CP.ZS": "total_tax_rate",
     # 2. Démographie
-    "EN.POP.DNST": "population_density",
-    "SP.DYN.TFRT.IN": "fertility_rate",
-    "SM.POP.NETM": "net_migration",
+    "EN.POP.DNST": "population_density", # population_density
+    "SP.DYN.TFRT.IN": "fertility_rate", # fertility_rate
+    "SM.POP.NETM": "net_migration", # net_migration
     # 3. Environnement
     "EN.ATM.PM25.MC.M1": "pm25_air_pollution",
 }

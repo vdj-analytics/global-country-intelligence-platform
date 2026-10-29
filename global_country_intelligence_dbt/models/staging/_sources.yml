@@ -11,3 +11,5 @@ sources:
         description: "Brut data with ND-GAIN indicators"
       - name: raw_worldbank_metrics
         description: "Brut data with World Bank indicators"
+      - name: raw_imf_metrics
+        description: "Brut data with IMF indicators"
