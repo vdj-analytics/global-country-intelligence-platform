@@ -69,6 +69,17 @@ qog_data as (
     from {{ ref('stg_qog_metrics')}} 
 ),
 
+wri_data as (
+    select 
+        country_code,
+        indicator_code,
+        indicator_name,
+        metric_year,
+        metric_value,
+        'wri' as source_name
+    from {{ ref('stg_wri_metrics')}} 
+),
+
 join_data as (
     select * from worldbank_data
         union all
@@ -77,6 +88,8 @@ join_data as (
     select * from imf_data_corrected
         union all
     select * from qog_data
+        union all
+    select * from wri_data
 )
 
 select * from join_data

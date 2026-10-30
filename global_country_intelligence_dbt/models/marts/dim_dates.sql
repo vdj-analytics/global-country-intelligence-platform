@@ -1,6 +1,7 @@
 with date_period as (
     select range as metric_year
-    from range(2000, year(current_date) + 6)
+    --from range(2000, year(current_date) + 6)
+    from range(2000, 2081)
 )
 
 select

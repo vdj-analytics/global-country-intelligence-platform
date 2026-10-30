@@ -33,7 +33,10 @@ select
     max(case when indicator_code = 'NGDP_RPCH' then metric_value end) as real_gdp_growth_rate,
 
     -- Pivot (QOG indicator)
-    max(case when indicator_code = 'GPI_SAFETY_SEC' then metric_value end) as societal_safety_security_score 
+    max(case when indicator_code = 'GPI_SAFETY_SEC' then metric_value end) as societal_safety_security_score, 
+
+    -- Pivot (WRI indicator)
+    max(case when indicator_code = 'WRI_AQDT_FUTURE_BWS' then metric_value end) as water_stress_score 
 
 
 
