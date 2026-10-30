@@ -133,6 +133,53 @@ table fct_global_metrics
 
 		annotation SummarizationSetBy = User
 
+	column 'Control corruption score'
+		dataType: double
+		lineageTag: 8e374bd0-41e3-47ac-ab38-67c211e7458b
+		summarizeBy: none
+		sourceColumn: Control corruption score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total population'
+		dataType: double
+		lineageTag: 8e2c44d5-2a00-4eb2-976a-7ba3508ae9b7
+		summarizeBy: sum
+		sourceColumn: Total population
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Population Ages 0-14 %'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 6626cb96-301c-4a88-a645-661261448a95
+		summarizeBy: none
+		sourceColumn: Population Ages 0-14 %
+
+		annotation SummarizationSetBy = User
+
+	column 'Population Ages 15-64 %'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: d15d4bcb-1af2-4f00-ad1c-06aef06bb300
+		summarizeBy: none
+		sourceColumn: Population Ages 15-64 %
+
+		annotation SummarizationSetBy = User
+
+	column 'Population Ages 65+ %'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: cf7c6ba3-7f96-4b3f-8c97-f9418dc4d4f3
+		summarizeBy: none
+		sourceColumn: Population Ages 65+ %
+
+		annotation SummarizationSetBy = User
+
 	partition fct_global_metrics = m
 		mode: import
 		source =
@@ -141,7 +188,7 @@ table fct_global_metrics
 				    country_analytics_Database = Source{[Name="country_analytics",Kind="Database"]}[Data],
 				    main_marts_Schema = country_analytics_Database{[Name="main_marts",Kind="Schema"]}[Data],
 				    fct_global_metrics_Table = main_marts_Schema{[Name="fct_global_metrics",Kind="Table"]}[Data],
-				    #"Renamed Columns" = Table.RenameColumns(fct_global_metrics_Table,{{"country_code", "Country code"}, {"metric_year", "Year"}, {"fertility_rate", "Fertility rate"}, {"net_migration", "Net Migration value"}, {"population_density", "Population density value"}, {"gdp_per_capita_ppp", "GDP per Capita PPP"}, {"govt_debt_pct_gdp_1", "Government debt per GDP value"}, {"unemployment_rate", "Unemployment rate"}, {"govt_budget_balance_pct_gdp", "Government budget balance per GDP value"}, {"ppp_conversion_factor", "Purchasing Power Parity rate"}, {"fiscal_pressure_pct_gdp", "Fiscal pressure per GDP value"}, {"real_gdp_growth_rate", "Real GDP growth rate"}}),
+				    #"Renamed Columns" = Table.RenameColumns(fct_global_metrics_Table,{{"country_code", "Country code"}, {"metric_year", "Year"}, {"fertility_rate", "Fertility rate"}, {"net_migration", "Net Migration value"}, {"population_density", "Population density value"}, {"gdp_per_capita_ppp", "GDP per Capita PPP"}, {"govt_debt_pct_gdp_1", "Government debt per GDP value"}, {"unemployment_rate", "Unemployment rate"}, {"govt_budget_balance_pct_gdp", "Government budget balance per GDP value"}, {"ppp_conversion_factor", "Purchasing Power Parity rate"}, {"fiscal_pressure_pct_gdp", "Fiscal pressure per GDP value"}, {"real_gdp_growth_rate", "Real GDP growth rate"}, {"control_corruption_index", "Control corruption score"}, {"total_population", "Total population"}, {"population_ages_0_14_pct", "Population Ages 0-14 %"}, {"population_ages_15_64_pct", "Population Ages 15-64 %"}, {"population_ages_65_up_pct", "Population Ages 65+ %"}}),
 				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"govt_debt_pct_gdp"})
 				in
 				    #"Removed Columns"

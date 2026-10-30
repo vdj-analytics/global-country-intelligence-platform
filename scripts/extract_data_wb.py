@@ -22,8 +22,14 @@ INDICATORS = {
     "EN.POP.DNST": "population_density", # population_density
     "SP.DYN.TFRT.IN": "fertility_rate", # fertility_rate
     "SM.POP.NETM": "net_migration", # net_migration
+    "SP.POP.TOTL": "total_population", # total population
+    "SP.POP.0014.TO.ZS": "population_ages_0_14_pct", # population percentage 0-14
+    "SP.POP.1564.TO.ZS": "population_ages_15_64_pct", # population percentage 15-64
+    "SP.POP.65UP.TO.ZS": "population_ages_65_up_pct", # population percentage 65-above
     # 3. Environnement
     "EN.ATM.PM25.MC.M1": "pm25_air_pollution",
+    # 3. Gouvernance & Corruption (Nouvel identifiant WGI)
+    "GOV_WGI_CC_SC": "control_corruption_score", # corruption index
 }
 
 

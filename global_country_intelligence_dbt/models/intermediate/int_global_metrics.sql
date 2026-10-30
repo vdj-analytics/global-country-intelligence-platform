@@ -4,7 +4,10 @@ with worldbank_data as (
         indicator_code,
         indicator_name,
         metric_year,
-        metric_value,
+        case 
+            when indicator_code in ('SP.POP.0014.TO.ZS', 'SP.POP.1564.TO.ZS', 'SP.POP.65UP.TO.ZS') then metric_value / 100.0
+            else metric_value
+        end as metric_value,
         'world_bank' as source_name
     from {{ ref('stg_worldbank_metrics')}} where indicator_code != 'GC.DOD.TOTL.GD.ZS'
 ),

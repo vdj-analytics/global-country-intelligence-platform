@@ -453,7 +453,7 @@ cultureInfo fr-FR
 			        }
 			      ]
 			    },
-			    "fct_global_metrics.ppp_conversion_factor": {
+			    "fct_global_metrics.purchasing_power_parity_rate": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "fct_global_metrics",
@@ -463,31 +463,80 @@ cultureInfo fr-FR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "ppp conversion factor": {
+			          "purchasing power parity rate": {
 			            "State": "Generated"
 			          }
 			        },
 			        {
-			          "ppp_conversion_factor": {
-			            "Type": "Noun",
-			            "State": "Generated",
-			            "Weight": 0.99
-			          }
-			        },
-			        {
-			          "factor": {
+			          "rate": {
 			            "State": "Generated",
 			            "Weight": 0.97
 			          }
 			        },
 			        {
-			          "conversion factor": {
+			          "parity rate": {
 			            "State": "Generated",
 			            "Weight": 0.97
 			          }
 			        },
 			        {
-			          "ppp conversion aspect": {
+			          "power parity rate": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "purchasing power parity degree": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "purchasing power parity frequency": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "purchasing power parity percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "purchasing power parity ratio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "purchasing power parity quotient": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "power parity degree": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -497,7 +546,7 @@ cultureInfo fr-FR
 			          }
 			        },
 			        {
-			          "ppp conversion element": {
+			          "power parity frequency": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -507,7 +556,7 @@ cultureInfo fr-FR
 			          }
 			        },
 			        {
-			          "ppp conversion thing": {
+			          "power parity percentage": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -517,7 +566,7 @@ cultureInfo fr-FR
 			          }
 			        },
 			        {
-			          "ppp conversion consideration": {
+			          "power parity ratio": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -527,63 +576,13 @@ cultureInfo fr-FR
 			          }
 			        },
 			        {
-			          "conversion aspect": {
+			          "power parity quotient": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.5
-			          }
-			        },
-			        {
-			          "conversion element": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.5
-			          }
-			        },
-			        {
-			          "conversion thing": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.5
-			          }
-			        },
-			        {
-			          "conversion consideration": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.5
-			          }
-			        },
-			        {
-			          "ppp conversion issue": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.492
-			          }
-			        },
-			        {
-			          "ppp conversion influence": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.492
+			            "Weight": 0.508
 			          }
 			        }
 			      ]
@@ -716,7 +715,7 @@ cultureInfo fr-FR
 			        }
 			      ]
 			    },
-			    "fct_global_metrics.gross_domestic_product_per_capital_PPP": {
+			    "fct_global_metrics.GDP_per_capita_PPP": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "fct_global_metrics",
@@ -726,7 +725,7 @@ cultureInfo fr-FR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "gross domestic product per capital PPP": {
+			          "GDP per capita PPP": {
 			            "State": "Generated"
 			          }
 			        }
@@ -2100,55 +2099,624 @@ cultureInfo fr-FR
 			          }
 			        }
 			      ]
-			    }
-			  },
-			  "Relationships": {
-			    "dim_date_has_is_current_year": {
-			      "Binding": {
-			        "ConceptualEntity": "dim_dates"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "dim_date": {
-			          "Target": {
-			            "Entity": "dim_date"
-			          }
-			        },
-			        "dim_date.is_current_year": {
-			          "Target": {
-			            "Entity": "dim_date.is_current_year"
-			          }
+			    },
+			    "fct_global_metrics.fiscal_pressure_per_GDP_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_global_metrics",
+			          "ConceptualProperty": "Fiscal pressure per GDP value"
 			        }
 			      },
-			      "Phrasings": [
+			      "State": "Generated",
+			      "Terms": [
 			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "dim_date"
-			            },
-			            "Object": {
-			              "Role": "dim_date.is_current_year"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dim_dates_have_is_current_years"
+			          "fiscal pressure per GDP value": {
+			            "State": "Generated"
+			          }
 			        },
 			        {
-			          "DynamicAdjective": {
-			            "Subject": {
-			              "Role": "dim_date"
+			          "fiscal heaviness per gdp value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
 			            },
-			            "Adjective": {
-			              "Role": "dim_date.is_current_year"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "is_current_years_describe_dim_dates"
+			            "Weight": 0.52
+			          }
+			        },
+			        {
+			          "fiscal compression per gdp value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.52
+			          }
+			        },
+			        {
+			          "fiscal gravity per gdp value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.52
+			          }
+			        },
+			        {
+			          "fiscal density per gdp value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.52
+			          }
+			        },
+			        {
+			          "fiscal weight per gdp value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.504
+			          }
+			        },
+			        {
+			          "fiscal burden per gdp value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.504
+			          }
+			        },
+			        {
+			          "fiscal force per gdp value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.504
+			          }
+			        },
+			        {
+			          "fiscal anxiety per gdp value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.494
+			          }
+			        },
+			        {
+			          "fiscal difficulty per gdp value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.494
+			          }
+			        },
+			        {
+			          "fiscal stress per gdp value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.479
+			          }
 			        }
 			      ]
 			    },
+			    "fct_global_metrics.real_GDP_growth_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_global_metrics",
+			          "ConceptualProperty": "Real GDP growth rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "real GDP growth rate": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "rate": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "growth rate": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "GDP growth rate": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "real gdp growth degree": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "real gdp growth frequency": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "real gdp growth percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "real gdp growth ratio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "real gdp growth quotient": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "gdp growth degree": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "gdp growth frequency": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "gdp growth percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "gdp growth ratio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "gdp growth quotient": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        }
+			      ]
+			    },
+			    "fct_global_metrics.control_corruption_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_global_metrics",
+			          "ConceptualProperty": "Control corruption score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "control corruption score": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "score": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "corruption score": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "control corruption notch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "control corruption slash": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "control corruption groove": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "control corruption nick": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "control corruption cut": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "control corruption mark": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "corruption notch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "corruption slash": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "corruption groove": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "corruption nick": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "fct_global_metrics.total_population": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_global_metrics",
+			          "ConceptualProperty": "Total population"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "total population": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "population": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "aggregate population": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "overall population": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "total populace": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "total person": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "populace": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "person": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        }
+			      ]
+			    },
+			    "fct_global_metrics.population_ages_014_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_global_metrics",
+			          "ConceptualProperty": "Population Ages 0-14 %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "population ages 0-14 %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "population age 0-14 %": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "population ages 0 14 %": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "population age 0 14 %": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.7566
+			          }
+			        },
+			        {
+			          "population age 0 14 percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "population age 0 14 pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.757
+			          }
+			        }
+			      ]
+			    },
+			    "fct_global_metrics.population_ages_1564_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_global_metrics",
+			          "ConceptualProperty": "Population Ages 15-64 %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "population ages 15-64 %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "population age 15-64 %": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "population ages 15 64 %": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "population age 15 64 %": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.7566
+			          }
+			        },
+			        {
+			          "population age 15 64 percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "population age 15 64 pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.757
+			          }
+			        }
+			      ]
+			    },
+			    "fct_global_metrics.population_ages_65_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fct_global_metrics",
+			          "ConceptualProperty": "Population Ages 65+ %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "population ages 65+ %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "population age 65+ %": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "population age 65+ percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "population age 65+ pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.757
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
 			    "dim_date_has_year": {
 			      "Binding": {
 			        "ConceptualEntity": "dim_dates"
@@ -2446,7 +3014,7 @@ cultureInfo fr-FR
 			        }
 			      ]
 			    },
-			    "fct_global_metrics_has_gross_domestic_product_per_capital_PPP": {
+			    "fct_global_metrics_has_GDP_per_capita_PPP": {
 			      "Binding": {
 			        "ConceptualEntity": "fct_global_metrics"
 			      },
@@ -2457,9 +3025,9 @@ cultureInfo fr-FR
 			            "Entity": "fct_global_metrics"
 			          }
 			        },
-			        "fct_global_metrics.gross_domestic_product_per_capital_PPP": {
+			        "fct_global_metrics.GDP_per_capita_PPP": {
 			          "Target": {
-			            "Entity": "fct_global_metrics.gross_domestic_product_per_capital_PPP"
+			            "Entity": "fct_global_metrics.GDP_per_capita_PPP"
 			          }
 			        }
 			      },
@@ -2470,12 +3038,12 @@ cultureInfo fr-FR
 			              "Role": "fct_global_metrics"
 			            },
 			            "Object": {
-			              "Role": "fct_global_metrics.gross_domestic_product_per_capital_PPP"
+			              "Role": "fct_global_metrics.GDP_per_capita_PPP"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "fct_global_metrics_have_gross_domestic_product_per_capital_PPP"
+			          "ID": "fct_global_metrics_have_GDP_per_capita_PPP"
 			        }
 			      ]
 			    },
@@ -2512,7 +3080,7 @@ cultureInfo fr-FR
 			        }
 			      ]
 			    },
-			    "fct_global_metrics_has_ppp_conversion_factor": {
+			    "fct_global_metrics_has_purchasing_power_parity_rate": {
 			      "Binding": {
 			        "ConceptualEntity": "fct_global_metrics"
 			      },
@@ -2523,9 +3091,9 @@ cultureInfo fr-FR
 			            "Entity": "fct_global_metrics"
 			          }
 			        },
-			        "fct_global_metrics.ppp_conversion_factor": {
+			        "fct_global_metrics.purchasing_power_parity_rate": {
 			          "Target": {
-			            "Entity": "fct_global_metrics.ppp_conversion_factor"
+			            "Entity": "fct_global_metrics.purchasing_power_parity_rate"
 			          }
 			        }
 			      },
@@ -2536,12 +3104,12 @@ cultureInfo fr-FR
 			              "Role": "fct_global_metrics"
 			            },
 			            "Object": {
-			              "Role": "fct_global_metrics.ppp_conversion_factor"
+			              "Role": "fct_global_metrics.purchasing_power_parity_rate"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "fct_global_metrics_have_ppp_conversion_factors"
+			          "ID": "fct_global_metrics_have_purchasing_power_parity_rates"
 			        }
 			      ]
 			    },
@@ -2856,6 +3424,122 @@ cultureInfo fr-FR
 			        }
 			      ]
 			    },
+			    "dim_date_is_is_current_year": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_dates"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_date": {
+			          "Target": {
+			            "Entity": "dim_date"
+			          }
+			        },
+			        "dim_date.is_current_year": {
+			          "Target": {
+			            "Entity": "dim_date.is_current_year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "DynamicAdjective": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Adjective": {
+			              "Role": "dim_date.is_current_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "is_current_years_describe_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_date"
+			            },
+			            "Object": {
+			              "Role": "dim_date.is_current_year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dim_dates_have_is_current_years"
+			        }
+			      ]
+			    },
+			    "fct_global_metrics_is_large": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_global_metrics"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_global_metrics": {
+			          "Target": {
+			            "Entity": "fct_global_metrics"
+			          }
+			        },
+			        "fct_global_metrics.total_population": {
+			          "Target": {
+			            "Entity": "fct_global_metrics.total_population"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "fct_global_metrics"
+			            },
+			            "Adjectives": [
+			              {
+			                "large": {
+			                  "State": "Generated"
+			                }
+			              },
+			              {
+			                "big": {
+			                  "State": "Generated"
+			                }
+			              },
+			              {
+			                "populated": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "small": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "fct_global_metrics.total_population"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "total_population_indicates_how_large_fct_global_metrics_are"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_global_metrics"
+			            },
+			            "Object": {
+			              "Role": "fct_global_metrics.total_population"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_global_metrics_have_total_populations"
+			        }
+			      ]
+			    },
 			    "dim_date_has_year_label": {
 			      "Binding": {
 			        "ConceptualEntity": "dim_dates"
@@ -2919,6 +3603,204 @@ cultureInfo fr-FR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "fct_global_metrics_have_government_budget_balance_per_GDP_value"
+			        }
+			      ]
+			    },
+			    "fct_global_metrics_has_fiscal_pressure_per_GDP_value": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_global_metrics"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_global_metrics": {
+			          "Target": {
+			            "Entity": "fct_global_metrics"
+			          }
+			        },
+			        "fct_global_metrics.fiscal_pressure_per_GDP_value": {
+			          "Target": {
+			            "Entity": "fct_global_metrics.fiscal_pressure_per_GDP_value"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_global_metrics"
+			            },
+			            "Object": {
+			              "Role": "fct_global_metrics.fiscal_pressure_per_GDP_value"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_global_metrics_have_fiscal_pressure_per_GDP_value"
+			        }
+			      ]
+			    },
+			    "fct_global_metrics_has_real_GDP_growth_rate": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_global_metrics"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_global_metrics": {
+			          "Target": {
+			            "Entity": "fct_global_metrics"
+			          }
+			        },
+			        "fct_global_metrics.real_GDP_growth_rate": {
+			          "Target": {
+			            "Entity": "fct_global_metrics.real_GDP_growth_rate"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_global_metrics"
+			            },
+			            "Object": {
+			              "Role": "fct_global_metrics.real_GDP_growth_rate"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_global_metrics_have_real_GDP_growth_rates"
+			        }
+			      ]
+			    },
+			    "fct_global_metrics_has_control_corruption_score": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_global_metrics"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_global_metrics": {
+			          "Target": {
+			            "Entity": "fct_global_metrics"
+			          }
+			        },
+			        "fct_global_metrics.control_corruption_score": {
+			          "Target": {
+			            "Entity": "fct_global_metrics.control_corruption_score"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_global_metrics"
+			            },
+			            "Object": {
+			              "Role": "fct_global_metrics.control_corruption_score"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_global_metrics_have_control_corruption_scores"
+			        }
+			      ]
+			    },
+			    "fct_global_metrics_has_population_ages_014_": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_global_metrics"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_global_metrics": {
+			          "Target": {
+			            "Entity": "fct_global_metrics"
+			          }
+			        },
+			        "fct_global_metrics.population_ages_014_": {
+			          "Target": {
+			            "Entity": "fct_global_metrics.population_ages_014_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_global_metrics"
+			            },
+			            "Object": {
+			              "Role": "fct_global_metrics.population_ages_014_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_global_metrics_have_population_ages_014_"
+			        }
+			      ]
+			    },
+			    "fct_global_metrics_has_population_ages_1564_": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_global_metrics"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_global_metrics": {
+			          "Target": {
+			            "Entity": "fct_global_metrics"
+			          }
+			        },
+			        "fct_global_metrics.population_ages_1564_": {
+			          "Target": {
+			            "Entity": "fct_global_metrics.population_ages_1564_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_global_metrics"
+			            },
+			            "Object": {
+			              "Role": "fct_global_metrics.population_ages_1564_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_global_metrics_have_population_ages_1564_"
+			        }
+			      ]
+			    },
+			    "fct_global_metrics_has_population_ages_65_": {
+			      "Binding": {
+			        "ConceptualEntity": "fct_global_metrics"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fct_global_metrics": {
+			          "Target": {
+			            "Entity": "fct_global_metrics"
+			          }
+			        },
+			        "fct_global_metrics.population_ages_65_": {
+			          "Target": {
+			            "Entity": "fct_global_metrics.population_ages_65_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fct_global_metrics"
+			            },
+			            "Object": {
+			              "Role": "fct_global_metrics.population_ages_65_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "fct_global_metrics_have_population_ages_65_"
 			        }
 			      ]
 			    },

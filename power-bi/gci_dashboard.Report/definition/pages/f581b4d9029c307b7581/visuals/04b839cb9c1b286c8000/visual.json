@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "ca244939b302149489e1",
+  "name": "04b839cb9c1b286c8000",
   "position": {
-    "x": 301.17647058823525,
-    "y": 612.48868778280541,
-    "z": 3000,
-    "height": 435.83710407239818,
-    "width": 781.90045248868773,
-    "tabOrder": 3000
+    "x": 325.09960159362549,
+    "y": 149.1633466135458,
+    "z": 1000,
+    "height": 894.9800796812749,
+    "width": 585.17928286852589,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "barChart",
@@ -45,14 +45,14 @@
                           "Entity": "fct_global_metrics"
                         }
                       },
-                      "Property": "Net Migration value"
+                      "Property": "Control corruption score"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(fct_global_metrics.Net Migartion value)",
-              "nativeQueryRef": "Sum of Net Migration value"
+              "queryRef": "CountNonNull(fct_global_metrics.Control corruption score)",
+              "nativeQueryRef": "Sum of Control corruption score"
             }
           ]
         }
@@ -69,7 +69,7 @@
                         "Entity": "fct_global_metrics"
                       }
                     },
-                    "Property": "Net Migration value"
+                    "Property": "Control corruption score"
                   }
                 },
                 "Function": 0
@@ -82,6 +82,68 @@
       }
     },
     "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fillRule": {
+              "linearGradient2": {
+                "min": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'minColor'"
+                      }
+                    }
+                  }
+                },
+                "max": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'maxColor'"
+                      }
+                    }
+                  }
+                },
+                "nullColoringStrategy": {
+                  "strategy": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'asZero'"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {
@@ -103,7 +165,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comparision of net migration by country'"
+                  "Value": "'Government debt per GDP value'"
                 }
               }
             }

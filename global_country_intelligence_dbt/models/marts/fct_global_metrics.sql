@@ -14,6 +14,12 @@ select
     max(case when indicator_code = 'SM.POP.NETM' then metric_value end) as net_migration,
     max(case when indicator_code = 'GC.DOD.TOTL.GD.ZS' then metric_value end) as govt_debt_pct_gdp,
     max(case when indicator_code = 'EN.POP.DNST' then metric_value end) as population_density,
+    max(case when indicator_code = 'GOV_WGI_CC_SC' then metric_value end) as control_corruption_index,
+    max(case when indicator_code = 'SP.POP.TOTL' then metric_value end) as total_population,
+
+    max(case when indicator_code = 'SP.POP.0014.TO.ZS' then metric_value end) as population_ages_0_14_pct,
+    max(case when indicator_code = 'SP.POP.1564.TO.ZS' then metric_value end) as population_ages_15_64_pct,
+    max(case when indicator_code = 'SP.POP.65UP.TO.ZS' then metric_value end) as population_ages_65_up_pct,
 
     -- Pivot (ND-Gain indicator)
     max(case when indicator_code = 'ndgain_readiness' then metric_value end) as ndgain_readiness,
