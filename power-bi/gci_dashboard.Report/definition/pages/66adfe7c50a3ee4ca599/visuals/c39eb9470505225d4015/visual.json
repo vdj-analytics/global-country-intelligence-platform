@@ -4,10 +4,10 @@
   "position": {
     "x": 61.195219123505971,
     "y": 281.11553784860558,
-    "z": 4002,
+    "z": 6000,
     "height": 84.143426294820713,
     "width": 179.76095617529879,
-    "tabOrder": 4003
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -88,6 +88,13 @@
                           [
                             {
                               "Literal": {
+                                "Value": "'China'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
                                 "Value": "'Portugal'"
                               }
                             }
@@ -110,6 +117,27 @@
                             {
                               "Literal": {
                                 "Value": "'Switzerland'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Singapore'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Hong Kong SAR, China'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Japan'"
                               }
                             }
                           ]
@@ -146,7 +174,7 @@
                         },
                         "Right": {
                           "Literal": {
-                            "Value": "'Swit'"
+                            "Value": "'Jap'"
                           }
                         }
                       }

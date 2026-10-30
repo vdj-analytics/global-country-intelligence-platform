@@ -28,8 +28,11 @@ INDICATORS = {
     "SP.POP.65UP.TO.ZS": "population_ages_65_up_pct", # population percentage 65-above
     # 3. Environnement
     "EN.ATM.PM25.MC.M1": "pm25_air_pollution",
-    # 3. Gouvernance & Corruption (Nouvel identifiant WGI)
+    # 4. Gouvernance & Corruption 
     "GOV_WGI_CC_SC": "control_corruption_score", # corruption index
+    # 5. Qualité de vie
+    "SP.DYN.LE00.IN": "life_expectancy",  # life expectancy at birth
+
 }
 
 

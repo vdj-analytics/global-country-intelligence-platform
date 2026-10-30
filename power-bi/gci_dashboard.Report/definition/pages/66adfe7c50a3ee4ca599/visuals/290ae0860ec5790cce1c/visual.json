@@ -4,10 +4,10 @@
   "position": {
     "x": 301.99052132701422,
     "y": 612.51184834123217,
-    "z": 4001,
+    "z": 5000,
     "height": 435.07109004739334,
     "width": 1595.260663507109,
-    "tabOrder": 4002
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "tableEx",
@@ -143,6 +143,20 @@
               },
               "queryRef": "Sum(fct_global_metrics.Population density value)",
               "nativeQueryRef": "Sum of Population density value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_global_metrics"
+                    }
+                  },
+                  "Property": "Life expectancy"
+                }
+              },
+              "queryRef": "fct_global_metrics.Life expectancy",
+              "nativeQueryRef": "Life expectancy"
             }
           ]
         }
@@ -157,10 +171,10 @@
                     "Entity": "fct_global_metrics"
                   }
                 },
-                "Property": "Population Ages 0-14 %"
+                "Property": "Population Ages 65+ %"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }

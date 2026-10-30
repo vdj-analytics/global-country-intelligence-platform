@@ -58,12 +58,25 @@ imf_data_corrected as (
     left join mapping_country mc on imd.country_code = mc.imf_country_code
 ),
 
+qog_data as (
+    select 
+        country_code,
+        indicator_code,
+        indicator_name,
+        metric_year,
+        metric_value,
+        'qog' as source_name
+    from {{ ref('stg_qog_metrics')}} 
+),
+
 join_data as (
     select * from worldbank_data
         union all
     select * from ndgain_data
         union all
     select * from imf_data_corrected
+        union all
+    select * from qog_data
 )
 
 select * from join_data
