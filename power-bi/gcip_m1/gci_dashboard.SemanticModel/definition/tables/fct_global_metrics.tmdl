@@ -1,0 +1,229 @@
+table fct_global_metrics
+	lineageTag: 0bec3546-cf72-40b0-9a24-2992be7a6c58
+
+	column 'Country code'
+		dataType: string
+		lineageTag: 3454ef23-b09c-4ad2-99aa-faf1e8ee5856
+		summarizeBy: none
+		sourceColumn: Country code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 89752f91-258b-43f5-8763-06d5d3fa432e
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fertility rate'
+		dataType: double
+		lineageTag: c8eb5388-437e-47b4-a751-4b271d171351
+		summarizeBy: sum
+		sourceColumn: Fertility rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Migration value'
+		dataType: double
+		lineageTag: be1e0b24-e5fa-4229-9edb-bff69c794c8b
+		summarizeBy: sum
+		sourceColumn: Net Migration value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Purchasing Power Parity rate'
+		dataType: double
+		lineageTag: 83dc440b-0fac-402c-880a-f6507ea5eb47
+		summarizeBy: none
+		sourceColumn: Purchasing Power Parity rate
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Population density value'
+		dataType: double
+		lineageTag: db263f65-dab9-4fbb-815c-d6f7546f893c
+		summarizeBy: sum
+		sourceColumn: Population density value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'GDP per Capita PPP'
+		dataType: double
+		lineageTag: dec942c2-eba1-4eec-afd2-8fb3dc01ec40
+		summarizeBy: none
+		sourceColumn: GDP per Capita PPP
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ndgain_readiness
+		dataType: double
+		lineageTag: f7e51043-d04a-4b4a-a2b1-e763644a2283
+		summarizeBy: sum
+		sourceColumn: ndgain_readiness
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ndgain_score
+		dataType: double
+		lineageTag: 07c82d0e-0696-456e-95ad-d079e2708162
+		summarizeBy: sum
+		sourceColumn: ndgain_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Government debt per GDP value'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 65c471eb-f3f8-47af-81b5-079aa90abc3f
+		summarizeBy: none
+		sourceColumn: Government debt per GDP value
+
+		annotation SummarizationSetBy = User
+
+	column 'Unemployment rate'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 73be285e-f3e4-4fdf-bc3e-e422de24f8f5
+		summarizeBy: none
+		sourceColumn: Unemployment rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Government budget balance per GDP value'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 2aae3ebf-ee25-486b-853f-1f5bcbe0dee5
+		summarizeBy: none
+		sourceColumn: Government budget balance per GDP value
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal pressure per GDP value'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: a35d4db1-bf22-4f8f-ab15-17d678a54925
+		summarizeBy: none
+		sourceColumn: Fiscal pressure per GDP value
+
+		annotation SummarizationSetBy = User
+
+	column 'Real GDP growth rate'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 7f4f98ef-7e4c-4bcc-93f7-e71e4e097984
+		summarizeBy: none
+		sourceColumn: Real GDP growth rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Control corruption score'
+		dataType: double
+		lineageTag: 8e374bd0-41e3-47ac-ab38-67c211e7458b
+		summarizeBy: none
+		sourceColumn: Control corruption score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total population'
+		dataType: double
+		lineageTag: 8e2c44d5-2a00-4eb2-976a-7ba3508ae9b7
+		summarizeBy: sum
+		sourceColumn: Total population
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Population Ages 0-14 %'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 6626cb96-301c-4a88-a645-661261448a95
+		summarizeBy: none
+		sourceColumn: Population Ages 0-14 %
+
+		annotation SummarizationSetBy = User
+
+	column 'Population Ages 15-64 %'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: d15d4bcb-1af2-4f00-ad1c-06aef06bb300
+		summarizeBy: none
+		sourceColumn: Population Ages 15-64 %
+
+		annotation SummarizationSetBy = User
+
+	column 'Population Ages 65+ %'
+		dataType: double
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: cf7c6ba3-7f96-4b3f-8c97-f9418dc4d4f3
+		summarizeBy: none
+		sourceColumn: Population Ages 65+ %
+
+		annotation SummarizationSetBy = User
+
+	column 'Life expectancy'
+		dataType: double
+		lineageTag: 2543a30d-ead3-4558-a4d7-02f6349ecb92
+		summarizeBy: none
+		sourceColumn: Life expectancy
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Societal safety security score'
+		dataType: double
+		lineageTag: 6e57fed7-ead5-4f36-939e-44b8b9b609ad
+		summarizeBy: sum
+		sourceColumn: Societal safety security score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Water stress score'
+		dataType: double
+		lineageTag: fc780314-9df5-4f1d-b08d-c3b318a75e27
+		summarizeBy: none
+		sourceColumn: Water stress score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fct_global_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Odbc.DataSource("dsn=DuckDB_Platform; access_mode=READ_ONLY", [HierarchicalNavigation=true]),
+				    country_analytics_Database = Source{[Name="country_analytics",Kind="Database"]}[Data],
+				    main_marts_Schema = country_analytics_Database{[Name="main_marts",Kind="Schema"]}[Data],
+				    fct_global_metrics_Table = main_marts_Schema{[Name="fct_global_metrics",Kind="Table"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(fct_global_metrics_Table,{{"country_code", "Country code"}, {"metric_year", "Year"}, {"fertility_rate", "Fertility rate"}, {"net_migration", "Net Migration value"}, {"population_density", "Population density value"}, {"gdp_per_capita_ppp", "GDP per Capita PPP"}, {"govt_debt_pct_gdp_1", "Government debt per GDP value"}, {"unemployment_rate", "Unemployment rate"}, {"govt_budget_balance_pct_gdp", "Government budget balance per GDP value"}, {"ppp_conversion_factor", "Purchasing Power Parity rate"}, {"fiscal_pressure_pct_gdp", "Fiscal pressure per GDP value"}, {"real_gdp_growth_rate", "Real GDP growth rate"}, {"control_corruption_index", "Control corruption score"}, {"total_population", "Total population"}, {"population_ages_0_14_pct", "Population Ages 0-14 %"}, {"population_ages_15_64_pct", "Population Ages 15-64 %"}, {"population_ages_65_up_pct", "Population Ages 65+ %"}, {"life_expectancy", "Life expectancy"}, {"societal_safety_security_score", "Societal safety security score"}, {"water_stress_score", "Water stress score"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"govt_debt_pct_gdp"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
