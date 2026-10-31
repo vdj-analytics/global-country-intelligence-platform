@@ -1,0 +1,99 @@
+/// Valeurs utilisées pour le scoring (pays x année 2000-2031 x indicateur) avec report de la dernière valeur connue (ancienneté max 10 ans, paramètre _maxAge). Score = rang percentile 0-100 entre pays pour l'année, en tenant compte du sens de l'indicateur (100 = meilleur).
+table fct_scores
+	lineageTag: 3a643319-6a48-4ec3-ae3d-cdf6e8335857
+
+	column 'Country code'
+		isHidden
+		isNameInferred
+		sourceColumn: [Country code]
+
+	column 'ID indicateur'
+		isHidden
+		isNameInferred
+		sourceColumn: [ID indicateur]
+
+	column Year
+		isHidden
+		isNameInferred
+		sourceColumn: [Year]
+
+	column 'Année de la donnée'
+		isNameInferred
+		sourceColumn: [Année de la donnée]
+
+	column 'Ancienneté (années)'
+		isNameInferred
+		sourceColumn: [Ancienneté (années)]
+
+	column Valeur
+		isNameInferred
+		sourceColumn: [Valeur]
+
+	column Rang
+		isNameInferred
+		sourceColumn: [Rang]
+
+	column 'Nb pays classés'
+		isNameInferred
+		sourceColumn: [Nb pays classés]
+
+	column Score
+		isNameInferred
+		sourceColumn: [Score]
+
+	partition fct_scores = calculated
+		mode: import
+		source =
+				VAR _maxAge = 10          -- ancienneté maximale (années) d'une valeur reportée
+				VAR _years = SELECTCOLUMNS(GENERATESERIES(2000, 2031), "Y", [Value])
+				VAR _combos = SUMMARIZE(fct_obs, fct_obs[Country code], fct_obs[ID indicateur])
+				VAR _gridAll =
+				    GENERATE(
+				        _combos,
+				        VAR _c = fct_obs[Country code]
+				        VAR _i = fct_obs[ID indicateur]
+				        VAR _s = LOOKUPVALUE(cfg_indicateurs[Sens], cfg_indicateurs[ID indicateur], _i)
+				        VAR _obs = CALCULATETABLE(fct_obs, fct_obs[Country code] = _c, fct_obs[ID indicateur] = _i)
+				        RETURN
+				            ADDCOLUMNS(
+				                ADDCOLUMNS(
+				                    _years,
+				                    "DataYear", MAXX(FILTER(_obs, fct_obs[Year] <= [Y]), fct_obs[Year]),
+				                    "Sens", _s
+				                ),
+				                "Valeur", MAXX(FILTER(_obs, fct_obs[Year] = [DataYear]), fct_obs[Valeur])
+				            )
+				    )
+				VAR _grid = FILTER(_gridAll, NOT ISBLANK([DataYear]) && [Y] - [DataYear] <= _maxAge)
+				VAR _groups =
+				    CROSSJOIN(
+				        SELECTCOLUMNS(cfg_indicateurs, "Gi", cfg_indicateurs[ID indicateur]),
+				        SELECTCOLUMNS(GENERATESERIES(2000, 2031), "Gy", [Value])
+				    )
+				VAR _scored =
+				    GENERATE(
+				        _groups,
+				        VAR _gi = [Gi]
+				        VAR _gy = [Gy]
+				        VAR _g = FILTER(_grid, fct_obs[ID indicateur] = _gi && [Y] = _gy)
+				        RETURN
+				            ADDCOLUMNS(
+				                _g,
+				                "Rang", IF([Sens] = 0, BLANK(), RANKX(_g, [Valeur] * [Sens], , DESC, Skip)),
+				                "N", COUNTROWS(_g)
+				            )
+				    )
+				RETURN
+				    SELECTCOLUMNS(
+				        _scored,
+				        "Country code", fct_obs[Country code],
+				        "ID indicateur", fct_obs[ID indicateur],
+				        "Year", [Y],
+				        "Année de la donnée", [DataYear],
+				        "Ancienneté (années)", [Y] - [DataYear],
+				        "Valeur", [Valeur],
+				        "Rang", [Rang],
+				        "Nb pays classés", IF(ISBLANK([Rang]), BLANK(), [N]),
+				        "Score", IF(ISBLANK([Rang]) || [N] <= 1, BLANK(), DIVIDE([N] - [Rang], [N] - 1) * 100)
+				    )
+

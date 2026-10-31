@@ -1,0 +1,51 @@
+/// Copie de cfg_indicateurs, reliée au modèle. Pour modifier sens, poids ou inclusion dans le score : éditer cfg_indicateurs puis actualiser.
+table dim_indicators
+	lineageTag: e7d4d5a0-f7c7-4ea3-853f-a8edbc170c44
+
+	column 'ID indicateur'
+		isNameInferred
+		sourceColumn: cfg_indicateurs[ID indicateur]
+
+	column Thème
+		isNameInferred
+		sourceColumn: cfg_indicateurs[Thème]
+
+	column Indicateur
+		isNameInferred
+		sourceColumn: cfg_indicateurs[Indicateur]
+		sortByColumn: Ordre
+
+	column Unité
+		isNameInferred
+		sourceColumn: cfg_indicateurs[Unité]
+
+	column Format
+		isHidden
+		isNameInferred
+		sourceColumn: cfg_indicateurs[Format]
+
+	column Sens
+		isNameInferred
+		sourceColumn: cfg_indicateurs[Sens]
+
+	column Poids
+		isNameInferred
+		sourceColumn: cfg_indicateurs[Poids]
+
+	column 'Dans le score'
+		isNameInferred
+		sourceColumn: cfg_indicateurs[Dans le score]
+
+	column Ordre
+		isHidden
+		isNameInferred
+		sourceColumn: cfg_indicateurs[Ordre]
+
+	column Commentaire
+		isNameInferred
+		sourceColumn: cfg_indicateurs[Commentaire]
+
+	partition dim_indicators = calculated
+		mode: import
+		source = cfg_indicateurs
+

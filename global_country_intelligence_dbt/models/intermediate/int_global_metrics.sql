@@ -8,7 +8,8 @@ with worldbank_data as (
             when indicator_code in ('SP.POP.0014.TO.ZS', 'SP.POP.1564.TO.ZS', 'SP.POP.65UP.TO.ZS') then metric_value / 100.0
             else metric_value
         end as metric_value,
-        'world_bank' as source_name
+        'world_bank' as source_name,
+        'baseline' as data_type
     from {{ ref('stg_worldbank_metrics')}} where indicator_code != 'GC.DOD.TOTL.GD.ZS'
 ),
 
@@ -19,7 +20,8 @@ ndgain_data as (
         indicator_name,
         metric_year,
         metric_value,
-        'nd_gain' as source_name
+        'nd_gain' as source_name,
+        'baseline' as data_type
     from {{ ref('stg_ndgain_metrics')}}
 ),
 
@@ -33,7 +35,8 @@ imf_data as (
             when indicator_code in ('LUR', 'GGXWDG_NGDP', 'GGXCNL_NGDP', 'GGR_NGDP', 'NGDP_RPCH') then metric_value / 100.0
             else metric_value
         end as metric_value,
-        'imf' as source_name
+        'imf' as source_name,
+        'baseline' as data_type
     from {{ ref('stg_imf_metrics')}}
     where indicator_code in ('GGXWDG_NGDP', 'LUR', 'GGXCNL_NGDP', 'GGR_NGDP', 'NGDP_RPCH')
         and country_code not like 'G%'
@@ -53,7 +56,8 @@ imf_data_corrected as (
         imd.indicator_name,
         imd.metric_year,
         imd.metric_value,
-        imd.source_name
+        imd.source_name,
+        'baseline' as data_type
     from imf_data imd 
     left join mapping_country mc on imd.country_code = mc.imf_country_code
 ),
@@ -65,7 +69,8 @@ qog_data as (
         indicator_name,
         metric_year,
         metric_value,
-        'qog' as source_name
+        'qog' as source_name,
+        'baseline' as data_type
     from {{ ref('stg_qog_metrics')}} 
 ),
 
@@ -76,7 +81,8 @@ wri_data as (
         indicator_name,
         metric_year,
         metric_value,
-        'wri' as source_name
+        'wri' as source_name,
+        data_type
     from {{ ref('stg_wri_metrics')}} 
 ),
 

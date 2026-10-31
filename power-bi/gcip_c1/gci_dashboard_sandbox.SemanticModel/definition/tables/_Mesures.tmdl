@@ -1,0 +1,205 @@
+/// Table d'accueil des mesures DAX.
+table _Mesures
+	lineageTag: 302f0e58-1271-4a23-9330-8eb6192f41f0
+
+	/// Part minimale du poids des indicateurs (d'une thématique) qui doit être disponible pour qu'un score thématique soit calculé.
+	measure 'Seuil de couverture' = 0.5
+		formatString: 0%
+		displayFolder: 0. Paramètres
+		lineageTag: bb2e373f-4467-4de6-88c6-e224db7316ff
+
+	/// Nombre minimal de thématiques notables pour calculer un score global.
+	measure 'Seuil nombre de thèmes' = 3
+		formatString: 0
+		displayFolder: 0. Paramètres
+		lineageTag: 35d181d4-0f5d-4d5c-821b-158f65b64c67
+
+	/// Valeur de l'indicateur sélectionné pour l'année en contexte, avec report de la dernière valeur connue. À utiliser pour comparer des pays à année fixe.
+	measure 'Valeur (dernière valeur connue)' = IF(HASONEVALUE(dim_indicators[ID indicateur]), AVERAGE(fct_scores[Valeur]))
+		displayFolder: 1. Indicateur
+		lineageTag: c5b03022-401f-4c20-b5c2-616387ab95a4
+
+		formatStringDefinition = SELECTEDVALUE(dim_indicators[Format], "#,0.0")
+
+	/// Valeur réellement observée ou projetée dans la source (sans report). À utiliser pour les courbes d'évolution.
+	measure 'Valeur observée' = IF(HASONEVALUE(dim_indicators[ID indicateur]), AVERAGE(fct_obs[Valeur]))
+		displayFolder: 1. Indicateur
+		lineageTag: f59035d5-66e0-452b-aef8-fcd542c9faf2
+
+		formatStringDefinition = SELECTEDVALUE(dim_indicators[Format], "#,0.0")
+
+	/// Valeur de la source pour les années futures uniquement. À superposer en pointillés à la valeur observée.
+	measure 'Valeur projetée' = IF(HASONEVALUE(dim_indicators[ID indicateur]), CALCULATE(AVERAGE(fct_obs[Valeur]), fct_obs[Type de donnée] = "Projection"))
+		displayFolder: 1. Indicateur
+		lineageTag: 3717bae2-bcb7-4ad3-81d4-9dedfce671d8
+
+		formatStringDefinition = SELECTEDVALUE(dim_indicators[Format], "#,0.0")
+
+	/// Rang percentile de l'indicateur entre pays pour l'année (100 = meilleur, sens de l'indicateur pris en compte).
+	measure 'Score indicateur (0-100)' = AVERAGE(fct_scores[Score])
+		formatString: 0
+		displayFolder: 1. Indicateur
+		lineageTag: 6d1b7cac-cef0-4e92-8592-05db7ae1474d
+
+	/// Rang mondial sur l'indicateur (1 = meilleur).
+	measure 'Rang indicateur (monde)' = MIN(fct_scores[Rang])
+		formatString: 0
+		displayFolder: 1. Indicateur
+		lineageTag: 9cc3a450-7bb6-42c1-88c5-5407500af0e3
+
+	/// Année réelle de la valeur utilisée (diffère de l'année choisie si la valeur est reportée).
+	measure 'Année de la donnée' = MAX(fct_scores[Année de la donnée])
+		formatString: 0
+		displayFolder: 1. Indicateur
+		lineageTag: 807f1014-757a-4b65-a4e8-f28f308fbd1c
+
+	/// Nombre d'années de report de la valeur (0 = donnée de l'année).
+	measure 'Ancienneté de la donnée (ans)' = MAX(fct_scores[Ancienneté (années)])
+		formatString: 0
+		displayFolder: 1. Indicateur
+		lineageTag: f9b10b51-8900-4f35-8b6b-85f068949bcf
+
+	/// Moyenne pondérée (poids de cfg_indicateurs) des scores 0-100 des indicateurs de la thématique en contexte, pour l'année sélectionnée. Vide si l'année n'est pas unique ou si la couverture est insuffisante.
+	measure 'Score thématique' =
+			VAR _numer = SUMX(fct_scores, fct_scores[Score] * RELATED(dim_indicators[Poids]) * RELATED(dim_indicators[Dans le score]))
+			VAR _dispo = SUMX(FILTER(fct_scores, NOT ISBLANK(fct_scores[Score])), RELATED(dim_indicators[Poids]) * RELATED(dim_indicators[Dans le score]))
+			VAR _total = SUMX(dim_indicators, dim_indicators[Poids] * dim_indicators[Dans le score])
+			VAR _cov = DIVIDE(_dispo, _total)
+			RETURN
+			    IF(HASONEVALUE(dim_dates[Year]) && _cov >= [Seuil de couverture], DIVIDE(_numer, _dispo))
+		formatString: 0.0
+		displayFolder: 2. Score thématique
+		lineageTag: f661fe99-30dd-45e1-acde-c3fe296c489e
+
+	/// Part du poids des indicateurs notés disponible pour le pays, l'année et la thématique en contexte.
+	measure 'Couverture des données' =
+			VAR _dispo = SUMX(FILTER(fct_scores, NOT ISBLANK(fct_scores[Score])), RELATED(dim_indicators[Poids]) * RELATED(dim_indicators[Dans le score]))
+			VAR _total = SUMX(dim_indicators, dim_indicators[Poids] * dim_indicators[Dans le score])
+			RETURN DIVIDE(_dispo, _total)
+		formatString: 0%
+		displayFolder: 2. Score thématique
+		lineageTag: 15d42cc5-9d96-4734-820e-38927ebf1cd4
+
+	/// Rang du pays sur la thématique parmi tous les pays évalués (1 = meilleur).
+	measure 'Rang thématique (monde)' =
+			VAR _s = [Score thématique]
+			RETURN
+			    IF(NOT ISBLANK(_s), RANKX(FILTER(ALL(dim_countries), NOT ISBLANK([Score thématique])), [Score thématique], _s, DESC, Skip))
+		formatString: 0
+		displayFolder: 2. Score thématique
+		lineageTag: d317ac5e-c2ae-403a-9d3e-70f39a479b19
+
+	/// Rang du pays sur la thématique parmi les pays sélectionnés.
+	measure 'Rang thématique (sélection)' =
+			VAR _s = [Score thématique]
+			RETURN
+			    IF(NOT ISBLANK(_s), RANKX(FILTER(ALLSELECTED(dim_countries), NOT ISBLANK([Score thématique])), [Score thématique], _s, DESC, Skip))
+		formatString: 0
+		displayFolder: 2. Score thématique
+		lineageTag: 76b3752d-9fc7-4fad-aff7-a9025aee82d2
+
+	/// Nombre de pays disposant d'un score thématique pour l'année.
+	measure 'Nb pays évalués (thématique)' = COUNTROWS(FILTER(ALL(dim_countries), NOT ISBLANK([Score thématique])))
+		formatString: 0
+		displayFolder: 2. Score thématique
+		lineageTag: 050f8727-a696-4f32-8cc8-22d63ede1f1d
+
+	/// Pays n°1 mondial pour la thématique et l'année en contexte (ignore les filtres pays).
+	measure 'Meilleur pays (thématique, monde)' =
+			VAR _top = TOPN(1, FILTER(ALL(dim_countries), NOT ISBLANK([Score thématique])), [Score thématique], DESC, dim_countries[Country name], ASC)
+			RETURN MAXX(_top, dim_countries[Country name])
+		displayFolder: 2. Score thématique
+		lineageTag: 6039c6cd-0d0b-48f2-8a96-c61310562fec
+
+	measure 'Score du meilleur pays (thématique, monde)' = MAXX(ALL(dim_countries), [Score thématique])
+		formatString: 0.0
+		displayFolder: 2. Score thématique
+		lineageTag: a67b1cf2-efbd-44f4-ae84-5f5737ab9717
+
+	/// Meilleur pays parmi les pays sélectionnés.
+	measure 'Meilleur pays (thématique, sélection)' =
+			VAR _top = TOPN(1, FILTER(ALLSELECTED(dim_countries), NOT ISBLANK([Score thématique])), [Score thématique], DESC, dim_countries[Country name], ASC)
+			RETURN MAXX(_top, dim_countries[Country name])
+		displayFolder: 2. Score thématique
+		lineageTag: 534bcae1-a184-4cf6-99fc-f07e2792b018
+
+	/// Évolution du score thématique par rapport à 5 ans plus tôt (en points de score).
+	measure 'Variation du score thématique (5 ans)' =
+			VAR _y = SELECTEDVALUE(dim_dates[Year])
+			VAR _s = [Score thématique]
+			VAR _prev = CALCULATE([Score thématique], dim_dates[Year] = _y - 5)
+			RETURN IF(NOT ISBLANK(_y) && NOT ISBLANK(_s) && NOT ISBLANK(_prev), _s - _prev)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 2. Score thématique
+		lineageTag: caab14fa-3efa-4ab6-83f2-7508717c8c24
+
+	/// Moyenne pondérée (poids de dim_themes) des scores des 5 thématiques. Ignore les filtres thème/indicateur.
+	measure 'Score global' =
+			VAR _themes =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES(dim_themes[Thème]),
+			            "@s", [Score thématique],
+			            "@w", CALCULATE(MAX(dim_themes[Poids du thème]))
+			        ),
+			        REMOVEFILTERS(dim_themes),
+			        REMOVEFILTERS(dim_indicators)
+			    )
+			VAR _valides = FILTER(_themes, NOT ISBLANK([@s]))
+			VAR _n = COUNTROWS(_valides)
+			RETURN
+			    IF(HASONEVALUE(dim_dates[Year]) && _n >= [Seuil nombre de thèmes], DIVIDE(SUMX(_valides, [@s] * [@w]), SUMX(_valides, [@w])))
+		formatString: 0.0
+		displayFolder: 3. Score global
+		lineageTag: b69bd466-c75e-4a53-af12-82dbd3d38539
+
+	measure 'Nb thèmes évalués' =
+			VAR _themes =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(VALUES(dim_themes[Thème]), "@s", [Score thématique]),
+			        REMOVEFILTERS(dim_themes),
+			        REMOVEFILTERS(dim_indicators)
+			    )
+			RETURN COUNTROWS(FILTER(_themes, NOT ISBLANK([@s])))
+		formatString: 0
+		displayFolder: 3. Score global
+		lineageTag: 33d3536e-a56d-4503-814b-b3c3f32bc2f6
+
+	measure 'Rang global (monde)' =
+			VAR _s = [Score global]
+			RETURN
+			    IF(NOT ISBLANK(_s), RANKX(FILTER(ALL(dim_countries), NOT ISBLANK([Score global])), [Score global], _s, DESC, Skip))
+		formatString: 0
+		displayFolder: 3. Score global
+		lineageTag: 85673ef6-df19-48bd-b815-12ce41ba1c8a
+
+	/// Pays n°1 au score global pour l'année en contexte.
+	measure 'Meilleur pays (global)' =
+			VAR _top = TOPN(1, FILTER(ALL(dim_countries), NOT ISBLANK([Score global])), [Score global], DESC, dim_countries[Country name], ASC)
+			RETURN MAXX(_top, dim_countries[Country name])
+		displayFolder: 3. Score global
+		lineageTag: e4a5695e-1ca5-4910-b2fe-0a02c42c99cc
+
+	measure 'Score du meilleur pays (global)' = MAXX(ALL(dim_countries), [Score global])
+		formatString: 0.0
+		displayFolder: 3. Score global
+		lineageTag: 0259bd78-bda0-4875-ba9e-8fca39cf45a0
+
+	measure 'Variation du score global (5 ans)' =
+			VAR _y = SELECTEDVALUE(dim_dates[Year])
+			VAR _s = [Score global]
+			VAR _prev = CALCULATE([Score global], dim_dates[Year] = _y - 5)
+			RETURN IF(NOT ISBLANK(_y) && NOT ISBLANK(_s) && NOT ISBLANK(_prev), _s - _prev)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3. Score global
+		lineageTag: a5ec9d76-70f0-44de-aca5-b14f5f7529c5
+
+	column Mesures
+		isHidden
+		isNameInferred
+		sourceColumn: [Mesures]
+
+	partition _Mesures = calculated
+		mode: import
+		source = DATATABLE("Mesures", STRING, {{""}})
+

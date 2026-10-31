@@ -1,0 +1,27 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+annotation PBI_QueryOrder = ["fct_global_metrics","dim_countries","dim_dates"]
+
+ref table fct_global_metrics
+ref table dim_countries
+ref table dim_dates
+ref table dim_themes
+ref table cfg_indicateurs
+ref table fct_obs
+ref table fct_scores
+ref table dim_indicators
+ref table _Mesures
+
+ref cultureInfo fr-FR
+

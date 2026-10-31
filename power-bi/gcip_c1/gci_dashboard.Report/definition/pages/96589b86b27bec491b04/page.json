@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "96589b86b27bec491b04",
-  "displayName": "Economics & Finance",
-  "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920
-}

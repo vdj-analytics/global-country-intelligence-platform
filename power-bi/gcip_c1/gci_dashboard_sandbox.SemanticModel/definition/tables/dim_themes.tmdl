@@ -1,0 +1,34 @@
+/// Thématiques du rapport et poids de chaque thématique dans le score global (modifiable).
+table dim_themes
+	lineageTag: 54871df9-8ac0-4dab-a920-f83858a08be9
+
+	column Thème
+		isNameInferred
+		sourceColumn: [Thème]
+		sortByColumn: Ordre
+
+	column Ordre
+		isHidden
+		isNameInferred
+		sourceColumn: [Ordre]
+
+	column 'Poids du thème'
+		isNameInferred
+		sourceColumn: [Poids du thème]
+
+	partition dim_themes = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Thème", STRING,
+				    "Ordre", INTEGER,
+				    "Poids du thème", DOUBLE,
+				    {
+				        {"Économie & Finances publiques", 1, 1.0},
+				        {"Démographie", 2, 1.0},
+				        {"Environnement & Climat", 3, 1.0},
+				        {"Santé & Bien-être", 4, 1.0},
+				        {"Gouvernance & Sécurité", 5, 1.0}
+				    }
+				)
+

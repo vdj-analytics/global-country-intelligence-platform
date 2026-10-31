@@ -1,52 +1,47 @@
 from pathlib import Path
 import duckdb
 import pandas as pd
+import openpyxl
 
+# Configuration des chemins
 DB_FILE = "country_analytics.duckdb"
-
-# Définition dynamique de la racine du projet (un dossier au-dessus du dossier 'scripts')
 BASE_DIR = Path(__file__).resolve().parent.parent
-RAW_CSV_PATH = BASE_DIR / "data" / "raw" / "wri_indicators.csv"
+EXCEL_PATH = BASE_DIR / "data" / "raw" / "wri_indicators.xlsx"
 
 
-def load_wri_raw_to_duckdb() -> None:
-  """Lit le fichier brut local WRI depuis data/raw/qog_indicators.csv
+def ingest_all_wri_data():
+    print(f"⏳ Lecture du fichier Excel complet : '{EXCEL_PATH}'...")
 
-  et charge la table 'raw_wri_metrics' dans DuckDB.
-  """
-  print(f"⏳ Lecture du fichier brut : '{RAW_CSV_PATH}'...")
+    if not EXCEL_PATH.exists():
+        print(f"❌ Fichier introuvable : {EXCEL_PATH}")
+        return
 
-  if not RAW_CSV_PATH.exists():
-    print(f"❌ Fichier introuvable à l'emplacement : {RAW_CSV_PATH}")
-    return
-
-  try:
-    df = pd.read_csv(RAW_CSV_PATH, low_memory=False)
-
-    if df.empty:
-      print("⚠ Le fichier CSV est vide.")
-      return
-
-    # Connexion à la base DuckDB située à la racine du projet
     db_path = BASE_DIR / DB_FILE
-    print(f"💾 Connexion à DuckDB ('{db_path}')...")
     conn = duckdb.connect(str(db_path))
 
-    # Ingestion dans la table brute raw_wri_metrics
-    conn.execute("CREATE OR REPLACE TABLE raw_wri_metrics AS SELECT * FROM df")
-
+    # 1. Chargement de TOUT l'onglet baseline
+    print("📊 Ingestion intégrale de 'country_baseline'...")
+    df_baseline = pd.read_excel(EXCEL_PATH, sheet_name="country_baseline")
+    conn.execute(
+        "CREATE OR REPLACE TABLE raw_wri_country_baseline AS SELECT * FROM df_baseline"
+    )
     print(
-        f"🎉 Table 'raw_wri_metrics' créée avec succès ({len(df)} lignes) !"
+        f"✅ Table 'raw_wri_country_baseline' créée ({len(df_baseline)} lignes)."
     )
 
-    print("\n--- APERÇU : raw_wri_metrics ---")
-    print(conn.execute("SELECT * FROM raw_wri_metrics LIMIT 5").df())
+    # 2. Chargement de TOUT l'onglet future
+    print("🔮 Ingestion intégrale de 'country_future'...")
+    df_future = pd.read_excel(EXCEL_PATH, sheet_name="country_future")
+    conn.execute(
+        "CREATE OR REPLACE TABLE raw_wri_country_future AS SELECT * FROM df_future"
+    )
+    print(
+        f"✅ Table 'raw_wri_country_future' créée ({len(df_future)} lignes)."
+    )
 
     conn.close()
-
-  except Exception as e:
-    print(f"❌ Erreur lors du chargement dans DuckDB : {e}")
+    print("🎉 Ingestion complète terminée dans DuckDB !")
 
 
 if __name__ == "__main__":
-  load_wri_raw_to_duckdb()
+    ingest_all_wri_data()

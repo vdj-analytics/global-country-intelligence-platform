@@ -1,0 +1,66 @@
+/// Valeurs observées au format long (pays x année x indicateur). Exclut les pays absents de dim_countries (ex. TWN). Sert aux vues d'évolution.
+table fct_obs
+	lineageTag: 88879ce9-19a2-4209-ba73-8ecdd8794d26
+
+	column 'Country code'
+		isHidden
+		isNameInferred
+		sourceColumn: [Country code]
+
+	column Year
+		isHidden
+		isNameInferred
+		sourceColumn: [Year]
+
+	column 'ID indicateur'
+		isHidden
+		isNameInferred
+		sourceColumn: [ID indicateur]
+
+	column Valeur
+		isNameInferred
+		sourceColumn: [Valeur]
+
+	column 'Type de donnée'
+		isNameInferred
+		sourceColumn: [Type de donnée]
+
+	partition fct_obs = calculated
+		mode: import
+		source =
+				VAR _paysExclus = {"TWN"}   -- codes absents de dim_countries (à retirer dès que dim_countries est complétée)
+				VAR _u =
+				    UNION(
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[GDP per Capita PPP])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "ECO_GDPPC", "Valeur", fct_global_metrics[GDP per Capita PPP]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Real GDP growth rate])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "ECO_GROWTH", "Valeur", fct_global_metrics[Real GDP growth rate]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Unemployment rate])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "ECO_UNEMP", "Valeur", fct_global_metrics[Unemployment rate]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Government debt per GDP value])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "ECO_DEBT", "Valeur", fct_global_metrics[Government debt per GDP value]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Government budget balance per GDP value])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "ECO_BUDGET", "Valeur", fct_global_metrics[Government budget balance per GDP value]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Fiscal pressure per GDP value])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "ECO_FISCAL", "Valeur", fct_global_metrics[Fiscal pressure per GDP value]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Purchasing Power Parity rate])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "ECO_PPP", "Valeur", fct_global_metrics[Purchasing Power Parity rate]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Total population])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "DEM_POP", "Valeur", fct_global_metrics[Total population]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Population density value])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "DEM_DENS", "Valeur", fct_global_metrics[Population density value]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Fertility rate])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "DEM_FERT", "Valeur", fct_global_metrics[Fertility rate]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Net Migration value])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "DEM_MIG", "Valeur", fct_global_metrics[Net Migration value]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Net Migration value]) && NOT ISBLANK(fct_global_metrics[Total population]) && fct_global_metrics[Total population] > 0), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "DEM_MIGPC", "Valeur", DIVIDE(fct_global_metrics[Net Migration value], fct_global_metrics[Total population]) * 1000),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Population Ages 0-14 %])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "DEM_P014", "Valeur", fct_global_metrics[Population Ages 0-14 %]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Population Ages 15-64 %])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "DEM_P1564", "Valeur", fct_global_metrics[Population Ages 15-64 %]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Population Ages 65+ %])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "DEM_P65", "Valeur", fct_global_metrics[Population Ages 65+ %]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[ndgain_score])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "ENV_NDG", "Valeur", fct_global_metrics[ndgain_score]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[ndgain_readiness])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "ENV_NDGR", "Valeur", fct_global_metrics[ndgain_readiness]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Water stress score])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "ENV_WATER", "Valeur", fct_global_metrics[Water stress score]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Life expectancy])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "SAN_LIFE", "Valeur", fct_global_metrics[Life expectancy]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Control corruption score])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "GOV_CORR", "Valeur", fct_global_metrics[Control corruption score]),
+				        SELECTCOLUMNS(FILTER(fct_global_metrics, NOT ISBLANK(fct_global_metrics[Societal safety security score])), "Country code", fct_global_metrics[Country code], "Year", fct_global_metrics[Year], "ID indicateur", "GOV_SAFE", "Valeur", fct_global_metrics[Societal safety security score])
+				    )
+				VAR _currentYear = YEAR(TODAY())
+				RETURN
+				    SELECTCOLUMNS(
+				        FILTER(_u, NOT ([Country code] IN _paysExclus)),
+				        "Country code", [Country code],
+				        "Year", [Year],
+				        "ID indicateur", [ID indicateur],
+				        "Valeur", [Valeur],
+				        "Type de donnée", IF([Year] > _currentYear, "Projection", "Historique")
+				    )
+

@@ -3,9 +3,12 @@ table dim_countries
 
 	column 'Country code'
 		dataType: string
+		isHidden
 		lineageTag: 2ff0f117-502a-4bf8-99b4-5d575c95595e
 		summarizeBy: none
 		sourceColumn: Country code
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

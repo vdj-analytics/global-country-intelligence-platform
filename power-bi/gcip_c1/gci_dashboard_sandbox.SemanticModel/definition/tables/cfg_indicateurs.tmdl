@@ -1,0 +1,84 @@
+/// Catalogue des indicateurs. Sens : 1 = plus haut est mieux, -1 = plus bas est mieux, 0 = contextuel (non noté). Poids et 'Dans le score' pilotent les scores thématiques.
+table cfg_indicateurs
+	isHidden
+	lineageTag: 8ea74452-995e-4111-b048-0d6b2bfb88fa
+
+	column 'ID indicateur'
+		isNameInferred
+		sourceColumn: [ID indicateur]
+
+	column Thème
+		isNameInferred
+		sourceColumn: [Thème]
+
+	column Indicateur
+		isNameInferred
+		sourceColumn: [Indicateur]
+
+	column Unité
+		isNameInferred
+		sourceColumn: [Unité]
+
+	column Format
+		isNameInferred
+		sourceColumn: [Format]
+
+	column Sens
+		isNameInferred
+		sourceColumn: [Sens]
+
+	column Poids
+		isNameInferred
+		sourceColumn: [Poids]
+
+	column 'Dans le score'
+		isNameInferred
+		sourceColumn: [Dans le score]
+
+	column Ordre
+		isNameInferred
+		sourceColumn: [Ordre]
+
+	column Commentaire
+		isNameInferred
+		sourceColumn: [Commentaire]
+
+	partition dim_indicators = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "ID indicateur", STRING,
+				    "Thème", STRING,
+				    "Indicateur", STRING,
+				    "Unité", STRING,
+				    "Format", STRING,
+				    "Sens", INTEGER,
+				    "Poids", DOUBLE,
+				    "Dans le score", INTEGER,
+				    "Ordre", INTEGER,
+				    "Commentaire", STRING,
+				    {
+				        {"ECO_GDPPC", "Économie & Finances publiques", "PIB par habitant (PPA)", "$ int.", "#,0", 1, 1.0, 1, 1, "Plus haut = mieux"},
+				        {"ECO_GROWTH", "Économie & Finances publiques", "Croissance du PIB réel", "%", "0.0%", 1, 1.0, 1, 2, "Plus haut = mieux"},
+				        {"ECO_UNEMP", "Économie & Finances publiques", "Taux de chômage", "%", "0.0%", -1, 1.0, 1, 3, "Plus bas = mieux"},
+				        {"ECO_DEBT", "Économie & Finances publiques", "Dette publique (% du PIB)", "% du PIB", "0.0%", -1, 1.0, 1, 4, "Plus bas = mieux"},
+				        {"ECO_BUDGET", "Économie & Finances publiques", "Solde budgétaire (% du PIB)", "% du PIB", "0.0%", 1, 1.0, 1, 5, "Plus haut = mieux (excédent)"},
+				        {"ECO_FISCAL", "Économie & Finances publiques", "Pression fiscale (% du PIB)", "% du PIB", "0.0%", 0, 0.0, 0, 6, "Sens ambigu : affiché mais non noté"},
+				        {"ECO_PPP", "Économie & Finances publiques", "Taux de parité de pouvoir d'achat", "MNL / $ int.", "#,0.00", 0, 0.0, 0, 7, "Contextuel : non comparable entre devises"},
+				        {"DEM_POP", "Démographie", "Population totale", "hab.", "#,0", 0, 0.0, 0, 1, "Contextuel"},
+				        {"DEM_DENS", "Démographie", "Densité de population", "hab./km²", "#,0.0", 0, 0.0, 0, 2, "Contextuel"},
+				        {"DEM_FERT", "Démographie", "Taux de fécondité", "enfants/femme", "0.00", 0, 0.0, 0, 3, "Sens ambigu : affiché mais non noté"},
+				        {"DEM_MIG", "Démographie", "Migration nette (personnes)", "pers.", "#,0", 0, 0.0, 0, 4, "Valeur brute, non notée (voir version pour 1 000 hab.)"},
+				        {"DEM_MIGPC", "Démographie", "Migration nette (pour 1 000 hab.)", "‰", "0.0", 1, 1.0, 1, 5, "Calculé : migration nette / population x 1 000. Proxy d'attractivité"},
+				        {"DEM_P014", "Démographie", "Population 0-14 ans", "% pop.", "0.0%", 0, 0.0, 0, 6, "Contextuel"},
+				        {"DEM_P1564", "Démographie", "Population 15-64 ans", "% pop.", "0.0%", 1, 1.0, 1, 7, "Part d'actifs : plus haut = mieux (hypothèse)"},
+				        {"DEM_P65", "Démographie", "Population 65 ans et +", "% pop.", "0.0%", -1, 1.0, 1, 8, "Vieillissement : plus bas = mieux (hypothèse à valider)"},
+				        {"ENV_NDG", "Environnement & Climat", "Score ND-GAIN", "0-100", "0.0", 1, 1.0, 1, 1, "Plus haut = mieux. Données 2010-2019 seulement"},
+				        {"ENV_NDGR", "Environnement & Climat", "ND-GAIN - préparation", "0-1", "0.00", 1, 1.0, 0, 2, "Déjà inclus dans le score ND-GAIN : non compté pour éviter un double comptage"},
+				        {"ENV_WATER", "Environnement & Climat", "Stress hydrique - rang (haut = moins de stress)", "rang", "0.0", 1, 1.0, 1, 3, "Plus haut = MOINS de stress = mieux. Valeurs de type rang inverse (Golfe, Israel, Chypre au plus bas ; Islande, Gabon, Liberia au plus haut). Projections 2030/2050/2080"},
+				        {"SAN_LIFE", "Santé & Bien-être", "Espérance de vie", "années", "0.0", 1, 1.0, 1, 1, "Plus haut = mieux"},
+				        {"GOV_CORR", "Gouvernance & Sécurité", "Contrôle de la corruption", "percentile 0-100", "0.0", 1, 1.0, 1, 1, "Plus haut = mieux"},
+				        {"GOV_SAFE", "Gouvernance & Sécurité", "Sécurité sociétale (score)", "score", "0.00", -1, 1.0, 1, 2, "Plus bas = plus sûr (à confirmer)"}
+				    }
+				)
+

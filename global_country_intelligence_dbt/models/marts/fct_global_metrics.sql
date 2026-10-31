@@ -6,7 +6,7 @@ with global_metrics as (
 select 
     country_code,
     metric_year,
-    
+    data_type,
     -- Pivot (World Bank indicator)
     max(case when indicator_code = 'NY.GDP.PCAP.PP.CD' then metric_value end) as gdp_per_capita_ppp,
     max(case when indicator_code = 'PA.NUS.PPP' then metric_value end) as ppp_conversion_factor,
@@ -36,11 +36,12 @@ select
     max(case when indicator_code = 'GPI_SAFETY_SEC' then metric_value end) as societal_safety_security_score, 
 
     -- Pivot (WRI indicator)
-    max(case when indicator_code = 'WRI_AQDT_FUTURE_BWS' then metric_value end) as water_stress_score 
-
+    max(case when indicator_code = 'WRI_AQDT_BWS' then metric_value end) as water_stress_score 
+    
 
 
 from global_metrics
 group by
     country_code,
-    metric_year
+    metric_year,
+    data_type
