@@ -8,7 +8,7 @@ cultureInfo fr-FR
 			    "dim_country.country_name": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_countries",
+			          "ConceptualEntity": "dim_country",
 			          "ConceptualProperty": "Country name"
 			        }
 			      },
@@ -1198,7 +1198,7 @@ cultureInfo fr-FR
 			    "dim_country": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_countries"
+			          "ConceptualEntity": "dim_country"
 			        }
 			      },
 			      "State": "Generated",
@@ -1240,7 +1240,7 @@ cultureInfo fr-FR
 			    "dim_country.country_code": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_countries",
+			          "ConceptualEntity": "dim_country",
 			          "ConceptualProperty": "Country code"
 			        }
 			      },
@@ -1296,7 +1296,7 @@ cultureInfo fr-FR
 			    "dim_country.capital_name": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_countries",
+			          "ConceptualEntity": "dim_country",
 			          "ConceptualProperty": "Capital name"
 			        }
 			      },
@@ -1418,7 +1418,7 @@ cultureInfo fr-FR
 			    "dim_country.longitude_value": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_countries",
+			          "ConceptualEntity": "dim_country",
 			          "ConceptualProperty": "Longitude value"
 			        }
 			      },
@@ -1540,7 +1540,7 @@ cultureInfo fr-FR
 			    "dim_country.latitude_value": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_countries",
+			          "ConceptualEntity": "dim_country",
 			          "ConceptualProperty": "Latitude value"
 			        }
 			      },
@@ -1662,7 +1662,7 @@ cultureInfo fr-FR
 			    "dim_date": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_dates"
+			          "ConceptualEntity": "dim_date"
 			        }
 			      },
 			      "State": "Generated",
@@ -1704,7 +1704,7 @@ cultureInfo fr-FR
 			    "dim_date.year": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_dates",
+			          "ConceptualEntity": "dim_date",
 			          "ConceptualProperty": "Year"
 			        }
 			      },
@@ -1731,7 +1731,7 @@ cultureInfo fr-FR
 			    "dim_date.is_current_year": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_dates",
+			          "ConceptualEntity": "dim_date",
 			          "ConceptualProperty": "is_current_year"
 			        }
 			      },
@@ -1860,7 +1860,7 @@ cultureInfo fr-FR
 			    "dim_date.year_label": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_dates",
+			          "ConceptualEntity": "dim_date",
 			          "ConceptualProperty": "Year label"
 			        }
 			      },
@@ -1972,7 +1972,7 @@ cultureInfo fr-FR
 			    "dim_date.is_past_or_current": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "dim_dates",
+			          "ConceptualEntity": "dim_date",
 			          "ConceptualProperty": "is_past_or_current"
 			        }
 			      },
@@ -2719,7 +2719,7 @@ cultureInfo fr-FR
 			  "Relationships": {
 			    "dim_date_has_year": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_dates"
+			        "ConceptualEntity": "dim_date"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -2752,7 +2752,7 @@ cultureInfo fr-FR
 			    },
 			    "dim_country_has_latitude_value": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_countries"
+			        "ConceptualEntity": "dim_country"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -2785,7 +2785,7 @@ cultureInfo fr-FR
 			    },
 			    "dim_country_has_longitude_value": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_countries"
+			        "ConceptualEntity": "dim_country"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -2818,7 +2818,7 @@ cultureInfo fr-FR
 			    },
 			    "dim_country_has_capital_name": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_countries"
+			        "ConceptualEntity": "dim_country"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -2851,7 +2851,7 @@ cultureInfo fr-FR
 			    },
 			    "dim_country_has_country_code": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_countries"
+			        "ConceptualEntity": "dim_country"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -3181,7 +3181,7 @@ cultureInfo fr-FR
 			    },
 			    "dim_country_has_country_name": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_countries"
+			        "ConceptualEntity": "dim_country"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -3259,7 +3259,7 @@ cultureInfo fr-FR
 			    },
 			    "dim_country_in_country_code": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_countries"
+			        "ConceptualEntity": "dim_country"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -3304,7 +3304,7 @@ cultureInfo fr-FR
 			    },
 			    "dim_country_in_country_name": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_countries"
+			        "ConceptualEntity": "dim_country"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -3349,7 +3349,7 @@ cultureInfo fr-FR
 			    },
 			    "dim_date_ises_past_is_past_or_current2": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_dates"
+			        "ConceptualEntity": "dim_date"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -3426,7 +3426,7 @@ cultureInfo fr-FR
 			    },
 			    "dim_date_is_is_current_year": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_dates"
+			        "ConceptualEntity": "dim_date"
 			      },
 			      "State": "Generated",
 			      "Roles": {
@@ -3542,7 +3542,7 @@ cultureInfo fr-FR
 			    },
 			    "dim_date_has_year_label": {
 			      "Binding": {
-			        "ConceptualEntity": "dim_dates"
+			        "ConceptualEntity": "dim_date"
 			      },
 			      "State": "Generated",
 			      "Roles": {

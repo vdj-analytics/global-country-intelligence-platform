@@ -1,4 +1,4 @@
-table dim_countries
+table dim_country
 	lineageTag: 6a56da27-ecb3-4313-8e4a-3718ac0bb79a
 
 	column 'Country code'
@@ -48,7 +48,7 @@ table dim_countries
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	partition dim_countries = m
+	partition dim_country = m
 		mode: import
 		source =
 				let

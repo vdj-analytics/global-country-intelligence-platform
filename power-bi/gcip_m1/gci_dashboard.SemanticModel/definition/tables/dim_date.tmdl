@@ -1,4 +1,4 @@
-table dim_dates
+table dim_date
 	lineageTag: bea70735-587a-47eb-8d31-a31572832f13
 
 	column Year
@@ -34,7 +34,7 @@ table dim_dates
 
 		annotation SummarizationSetBy = Automatic
 
-	partition dim_dates = m
+	partition dim_date = m
 		mode: import
 		source =
 				let

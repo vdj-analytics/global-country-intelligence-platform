@@ -20,7 +20,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_countries"
+                      "Entity": "dim_country"
                     }
                   },
                   "Property": "Country name"
@@ -36,7 +36,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_dates"
+                      "Entity": "dim_date"
                     }
                   },
                   "Property": "Year"

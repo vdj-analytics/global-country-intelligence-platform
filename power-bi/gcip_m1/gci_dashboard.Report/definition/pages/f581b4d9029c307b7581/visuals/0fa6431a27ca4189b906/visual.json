@@ -20,7 +20,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_dates"
+                      "Entity": "dim_date"
                     }
                   },
                   "Property": "Year"
@@ -57,7 +57,7 @@
                 "From": [
                   {
                     "Name": "d",
-                    "Entity": "dim_dates",
+                    "Entity": "dim_date",
                     "Type": 0
                   }
                 ],

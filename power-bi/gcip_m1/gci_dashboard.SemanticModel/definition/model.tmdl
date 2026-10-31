@@ -11,11 +11,12 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["fct_global_metrics","dim_countries","dim_dates"]
+annotation PBI_QueryOrder = ["fct_global_metrics","dim_country","dim_date","_KPI_Measure","_KPI"]
 
 ref table fct_global_metrics
-ref table dim_countries
-ref table dim_dates
+ref table dim_country
+ref table dim_date
+ref table _KPI
 
 ref cultureInfo fr-FR
 

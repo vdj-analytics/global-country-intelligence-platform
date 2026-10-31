@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "177473b30aaa9a77a7cb",
   "position": {
-    "x": 60.814479638009047,
-    "y": 182.44343891402713,
+    "x": 60,
+    "y": 181.66666666666669,
     "z": 3000,
-    "height": 123.07692307692307,
-    "width": 179.54751131221718,
+    "height": 86.666666666666671,
+    "width": 180,
     "tabOrder": 2000
   },
   "visual": {
@@ -20,7 +20,7 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_dates"
+                      "Entity": "dim_date"
                     }
                   },
                   "Property": "Year"

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "314c57cf00a55d27dd2c",
+  "name": "2ae36da69beb034bd954",
   "position": {
-    "x": 61.195219123505971,
-    "y": 281.11553784860558,
-    "z": 4000,
-    "height": 84.143426294820713,
-    "width": 179.76095617529879,
-    "tabOrder": 4000
+    "x": 60,
+    "y": 290,
+    "z": 6001,
+    "height": 86.666666666666671,
+    "width": 180,
+    "tabOrder": 6001
   },
   "visual": {
     "visualType": "slicer",
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_countries"
+                      "Entity": "dim_country"
                     }
                   },
                   "Property": "Country name"
                 }
               },
-              "queryRef": "dim_countries.Country name",
+              "queryRef": "dim_country.Country name",
               "nativeQueryRef": "Country name",
               "active": true
             }
@@ -58,13 +58,51 @@
                 }
               }
             },
+            "selfFilter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "d1",
+                    "Entity": "dim_country",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Contains": {
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d1"
+                              }
+                            },
+                            "Property": "Country name"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'uni'"
+                          }
+                        }
+                      }
+                    },
+                    "Annotations": {
+                      "PowerBI.MParameterBehavior": 1
+                    }
+                  }
+                ]
+              }
+            },
             "filter": {
               "filter": {
                 "Version": 2,
                 "From": [
                   {
                     "Name": "d",
-                    "Entity": "dim_countries",
+                    "Entity": "dim_country",
                     "Type": 0
                   }
                 ],
@@ -88,71 +126,12 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Portugal'"
-                              }
-                            }
-                          ],
-                          [
-                            {
-                              "Literal": {
-                                "Value": "'France'"
-                              }
-                            }
-                          ],
-                          [
-                            {
-                              "Literal": {
-                                "Value": "'Spain'"
-                              }
-                            }
-                          ],
-                          [
-                            {
-                              "Literal": {
-                                "Value": "'Switzerland'"
+                                "Value": "'United States'"
                               }
                             }
                           ]
                         ]
                       }
-                    }
-                  }
-                ]
-              }
-            },
-            "selfFilter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "d",
-                    "Entity": "dim_countries",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "Contains": {
-                        "Left": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "d"
-                              }
-                            },
-                            "Property": "Country name"
-                          }
-                        },
-                        "Right": {
-                          "Literal": {
-                            "Value": "'Swit'"
-                          }
-                        }
-                      }
-                    },
-                    "Annotations": {
-                      "PowerBI.MParameterBehavior": 1
                     }
                   }
                 ]
