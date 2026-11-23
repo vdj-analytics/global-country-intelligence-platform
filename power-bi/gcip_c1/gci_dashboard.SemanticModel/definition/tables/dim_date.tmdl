@@ -1,0 +1,52 @@
+table dim_date
+	lineageTag: bea70735-587a-47eb-8d31-a31572832f13
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: e1c2a363-1d30-4b03-97b0-ed814ab92da3
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current_year
+		dataType: string
+		lineageTag: 8cf7df87-30bc-40e8-9890-bec072bcf675
+		summarizeBy: none
+		sourceColumn: is_current_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year label'
+		dataType: string
+		lineageTag: 305add7c-3081-4d79-9762-a58ff68b9b27
+		summarizeBy: none
+		sourceColumn: Year label
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_past_or_current
+		dataType: string
+		lineageTag: 0c23a9ca-4b74-4112-a16d-c80f34dd6e6e
+		summarizeBy: none
+		sourceColumn: is_past_or_current
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Odbc.DataSource("dsn=DuckDB_Platform; access_mode=READ_ONLY", [HierarchicalNavigation=true]),
+				    country_analytics_Database = Source{[Name="country_analytics",Kind="Database"]}[Data],
+				    main_marts_Schema = country_analytics_Database{[Name="main_marts",Kind="Schema"]}[Data],
+				    dim_countries_Table = main_marts_Schema{[Name="dim_dates",Kind="Table"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(dim_countries_Table,{{"metric_year", "Year"}, {"year_label", "Year label"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

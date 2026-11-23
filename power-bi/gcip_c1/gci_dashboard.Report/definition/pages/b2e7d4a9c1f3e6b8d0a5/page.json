@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b2e7d4a9c1f3e6b8d0a5",
+  "displayName": "Country evolution",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EDF2F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "b1a0c838c478a5edca81",
+      "target": "cca9533d684f2c22bacf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b1a0c838c478a5edca81",
+      "target": "045e6040d0aed56c2604",
+      "type": "NoFilter"
+    }
+  ]
+}

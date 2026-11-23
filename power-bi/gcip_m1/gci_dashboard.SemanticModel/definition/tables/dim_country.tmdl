@@ -48,6 +48,14 @@ table dim_country
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column 'Region name'
+		dataType: string
+		lineageTag: 02b8c20b-c4c8-4e18-9c39-bdfc48955b32
+		summarizeBy: none
+		sourceColumn: Region name
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_country = m
 		mode: import
 		source =
@@ -56,7 +64,7 @@ table dim_country
 				    country_analytics_Database = Source{[Name="country_analytics",Kind="Database"]}[Data],
 				    main_marts_Schema = country_analytics_Database{[Name="main_marts",Kind="Schema"]}[Data],
 				    dim_countries_Table = main_marts_Schema{[Name="dim_countries",Kind="Table"]}[Data],
-				    #"Renamed Columns" = Table.RenameColumns(dim_countries_Table,{{"country_code", "Country code"}, {"country_name", "Country name"}, {"capital_city_name", "Capital name"}, {"longitude", "Longitude value"}, {"latitude", "Latitude value"}})
+				    #"Renamed Columns" = Table.RenameColumns(dim_countries_Table,{{"country_code", "Country code"}, {"country_name", "Country name"}, {"capital_city_name", "Capital name"}, {"longitude", "Longitude value"}, {"latitude", "Latitude value"}, {"region_name", "Region name"}})
 				in
 				    #"Renamed Columns"
 

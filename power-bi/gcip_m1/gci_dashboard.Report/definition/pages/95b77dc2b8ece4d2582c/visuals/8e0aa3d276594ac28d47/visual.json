@@ -51,7 +51,7 @@
                       "Entity": "_KPI"
                     }
                   },
-                  "Property": "Global economic rank"
+                  "Property": "Global economic performance rank"
                 }
               },
               "queryRef": "_KPI.Global economic rank",
@@ -168,7 +168,7 @@
                     "Entity": "_KPI"
                   }
                 },
-                "Property": "Global economic rank"
+                "Property": "Global economic performance rank"
               }
             },
             "direction": "Ascending"

@@ -1,0 +1,8 @@
+relationship AutoDetected_62f1afc3-7929-4d63-aee2-38c7cdad9f20
+	fromColumn: fct_global_metrics.'Country code'
+	toColumn: dim_country.'Country code'
+
+relationship d7915306-b148-1e6d-e91f-ffd2291b9ecf
+	fromColumn: fct_global_metrics.Year
+	toColumn: dim_date.Year
+

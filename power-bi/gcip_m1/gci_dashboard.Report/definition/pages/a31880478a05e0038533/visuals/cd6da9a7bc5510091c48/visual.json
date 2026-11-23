@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "cd6da9a7bc5510091c48",
+  "position": {
+    "x": 23.6241610738255,
+    "y": 51.543624161073822,
+    "z": 2000,
+    "height": 79.46308724832214,
+    "width": 953.55704697986573,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Global Country Intelligence Platform",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Light",
+                      "fontSize": "40pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

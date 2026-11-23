@@ -1,0 +1,80 @@
+table Indicator
+	lineageTag: d9d2ed41-a466-4032-832a-98dc3241acfa
+
+	column 'Indicator Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eff8abf0-c3a9-474c-a2ab-1309dc7ae339
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	column 'Indicator Fields'
+		dataType: string
+		isHidden
+		lineageTag: d7d08a02-9666-4186-94b1-763540c7e2bc
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Indicator Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column Indicator
+		dataType: string
+		lineageTag: 61d7f6da-5b70-4dac-a41c-962dab7110af
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Indicator Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Indicator Fields'
+
+	/// Indicator theme, used as the top level of the Theme > Indicator slicer.
+	column Theme
+		lineageTag: cf0d50d4-981c-4b2d-b8c2-ab8afe62425a
+		summarizeBy: none
+		sourceColumn: [Value4]
+		sortByColumn: 'Theme Order'
+
+	/// Sort order of the themes.
+	column 'Theme Order'
+		isHidden
+		formatString: 0
+		lineageTag: f0398802-6ae2-4079-a8e1-c8908cfbb5df
+		summarizeBy: none
+		sourceColumn: [Value5]
+
+	/// Unit of the indicator value, for dynamic titles and tooltips.
+	column Unit
+		lineageTag: 1deee4f0-e354-4d92-bf77-d23915bbcd8f
+		summarizeBy: none
+		sourceColumn: [Value6]
+
+	/// How to read the indicator: 'Higher is better' or 'Lower is better'.
+	column Direction
+		lineageTag: e8066540-9bd9-4368-ae21-ed09d3738f2f
+		summarizeBy: none
+		sourceColumn: [Value7]
+
+	partition Indicator = calculated
+		mode: import
+		source =
+				{
+				    ("GDP per capita (PPP)", NAMEOF('_KPI'[GDP per Capita PPP]), 0, "Economics & Public Finance", 0, "Current international $ (PPP)", "Higher is better"),
+				    ("Real GDP growth rate", NAMEOF('_KPI'[Real GDP growth rate]), 1, "Economics & Public Finance", 0, "% (annual)", "Higher is better"),
+				    ("Unemployment rate", NAMEOF('_KPI'[Unemployment rate]), 2, "Economics & Public Finance", 0, "% of labour force", "Lower is better"),
+				    ("Government debt (% of GDP)", NAMEOF('_KPI'[Government debt per GDP value]), 3, "Economics & Public Finance", 0, "% of GDP", "Lower is better"),
+				    ("Government budget balance (% of GDP)", NAMEOF('_KPI'[Government budget balance per GDP value]), 4, "Economics & Public Finance", 0, "% of GDP", "Higher is better"),
+				    ("Fiscal pressure (% of GDP)", NAMEOF('_KPI'[Fiscal pressure per GDP value]), 5, "Economics & Public Finance", 0, "% of GDP", "Lower is better"),
+				    ("Life expectancy", NAMEOF('_KPI'[Life expectancy]), 6, "Health & Well-being", 1, "Years", "Higher is better"),
+				    ("Control of corruption", NAMEOF('_KPI'[Control corruption score]), 7, "Governance & Security", 2, "Percentile rank (0-100)", "Higher is better"),
+				    ("Societal safety & security", NAMEOF('_KPI'[Societal safety security score]), 8, "Governance & Security", 2, "Score (1-5)", "Lower is better"),
+				    ("ND-GAIN score", NAMEOF('_KPI'[ND-GAIN score]), 9, "Environment & Climat", 3, "Score (0-100)", "Higher is better"),
+				    ("ND-GAIN readiness", NAMEOF('_KPI'[ND-GAIN readiness score]), 10, "Environment & Climat", 3, "Score (0-1)", "Higher is better"),
+				    ("Water stress", NAMEOF('_KPI'[Water stress score]), 11, "Environment & Climat", 3, "Score (0-5)", "Lower is better")
+				}
+

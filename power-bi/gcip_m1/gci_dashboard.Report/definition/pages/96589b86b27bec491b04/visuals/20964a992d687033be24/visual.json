@@ -46,107 +46,45 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fct_global_metrics"
+                      "Entity": "_KPI"
                     }
                   },
-                  "Property": "Government debt per GDP value"
+                  "Property": "Life expectancy"
                 }
               },
-              "queryRef": "fct_global_metrics.Government debt per GDP value",
-              "nativeQueryRef": "Government debt per GDP value"
+              "queryRef": "_KPI.Life expectancy",
+              "nativeQueryRef": "Life expectancy"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fct_global_metrics"
+                      "Entity": "_KPI"
                     }
                   },
-                  "Property": "Government budget balance per GDP value"
+                  "Property": "Life expectancy (dynamic rank)"
                 }
               },
-              "queryRef": "fct_global_metrics.Government budget balance per GDP value",
-              "nativeQueryRef": "Government budget balance per GDP value"
+              "queryRef": "_KPI.Life expectancy (dynamic rank)",
+              "nativeQueryRef": "Life expectancy (dynamic rank)"
             },
             {
               "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fct_global_metrics"
-                        }
-                      },
-                      "Property": "Unemployment rate"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(fct_global_metrics.Unemployment rate)",
-              "nativeQueryRef": "Unemployment rate",
-              "displayName": "Unemployment rate"
-            },
-            {
-              "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fct_global_metrics"
+                      "Entity": "_KPI"
                     }
                   },
-                  "Property": "Purchasing Power Parity rate"
+                  "Property": "Life expectancy (dynamic rank penalized)"
                 }
               },
-              "queryRef": "Sum(fct_global_metrics.ppp_conversion_factor)",
-              "nativeQueryRef": "Purchasing Power Parity rate"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fct_global_metrics"
-                    }
-                  },
-                  "Property": "GDP per Capita PPP"
-                }
-              },
-              "queryRef": "Sum(fct_global_metrics.GDP per Capita PPP)",
-              "nativeQueryRef": "GDP per Capita PPP"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fct_global_metrics"
-                    }
-                  },
-                  "Property": "Fiscal pressure per GDP value"
-                }
-              },
-              "queryRef": "fct_global_metrics.Fiscal pressure per GDP value",
-              "nativeQueryRef": "Fiscal pressure per GDP value"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fct_global_metrics"
-                    }
-                  },
-                  "Property": "Real GDP growth rate"
-                }
-              },
-              "queryRef": "fct_global_metrics.Real GDP growth rate",
-              "nativeQueryRef": "Real GDP growth rate"
+              "queryRef": "_KPI.Life expectancy (dynamic rank penalized)",
+              "nativeQueryRef": "Life expectancy (dynamic rank penalized)"
             }
           ]
         }
@@ -155,13 +93,13 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_date"
+                    "Entity": "_KPI"
                   }
                 },
-                "Property": "Year"
+                "Property": "Life expectancy (dynamic rank penalized)"
               }
             },
             "direction": "Ascending"
@@ -213,5 +151,86 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3e23bd027d98c25a81c6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_date"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2fdfd16477c9c09000a4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_country"
+              }
+            },
+            "Property": "Country name"
+          }
+        },
+        "type": "Categorical",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "1ad1fed363c06b026707",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_KPI"
+              }
+            },
+            "Property": "Life expectancy"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "00a891b11005cdd72d93",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_KPI"
+              }
+            },
+            "Property": "Life expectancy (dynamic rank)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "caacb433c0d382301d0d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_KPI"
+              }
+            },
+            "Property": "Life expectancy (dynamic rank penalized)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

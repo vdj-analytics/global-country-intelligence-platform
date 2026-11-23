@@ -80,7 +80,10 @@ wri_data as (
         indicator_code,
         indicator_name,
         metric_year,
-        metric_value,
+        CASE
+            WHEN indicator_code = 'WRI_AQDT_BWS' and metric_value = -9999 THEN NULL
+            ELSE metric_value 
+        END AS metric_value,
         'wri' as source_name,
         data_type
     from {{ ref('stg_wri_metrics')}} 

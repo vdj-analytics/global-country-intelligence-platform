@@ -14,7 +14,10 @@ table _KPI
 			IF(
 			    NOT ISBLANK([Government debt per GDP value]),
 			    RANKX(
-			        ALLSELECTED('dim_country'),
+			        FILTER(
+			            ALLSELECTED('dim_country'),
+			            NOT ISBLANK(CALCULATE([Government debt per GDP value]))
+			        ),
 			        CALCULATE([Government debt per GDP value]),
 			        ,
 			        DESC,
@@ -35,7 +38,10 @@ table _KPI
 			IF(
 			    NOT ISBLANK([Fiscal pressure per GDP value]),
 			    RANKX(
-			        ALLSELECTED('dim_country'),
+			        FILTER(
+			            ALLSELECTED('dim_country'),
+			            NOT ISBLANK(CALCULATE([Fiscal pressure per GDP value]))
+			        ),
 			        CALCULATE([Fiscal pressure per GDP value]),
 			        ,
 			        ASC,
@@ -59,7 +65,10 @@ table _KPI
 			IF(
 			    NOT ISBLANK([GDP per Capita PPP]),
 			    RANKX(
-			        ALLSELECTED('dim_country'),
+			        FILTER(
+			            ALLSELECTED('dim_country'),
+			            NOT ISBLANK(CALCULATE([GDP per Capita PPP]))
+			        ),
 			        CALCULATE([GDP per Capita PPP]),
 			        ,
 			        DESC,
@@ -80,10 +89,13 @@ table _KPI
 			IF(
 			    NOT ISBLANK([Government budget balance per GDP value]),
 			    RANKX(
-			        ALLSELECTED('dim_country'),
+			        FILTER(
+			            ALLSELECTED('dim_country'),
+			            NOT ISBLANK(CALCULATE([Government budget balance per GDP value]))
+			        ),
 			        CALCULATE([Government budget balance per GDP value]),
 			        ,
-			        DESC,
+			        ASC,
 			        Dense
 			    )
 			)
@@ -98,10 +110,14 @@ table _KPI
 
 	measure 'Real GDP growth rate (dynamic rank)' =
 			
+			
 			IF(
 			    NOT ISBLANK([Real GDP growth rate]),
 			    RANKX(
-			        ALLSELECTED('dim_country'),
+			        FILTER(
+			            ALLSELECTED('dim_country'),
+			            NOT ISBLANK(CALCULATE([Real GDP growth rate]))
+			        ),
 			        CALCULATE([Real GDP growth rate]),
 			        ,
 			        DESC,
@@ -122,7 +138,10 @@ table _KPI
 			IF(
 			    NOT ISBLANK([Unemployment rate]),
 			    RANKX(
-			        ALLSELECTED('dim_country'),
+			        FILTER(
+			            ALLSELECTED('dim_country'),
+			            NOT ISBLANK(CALCULATE([Unemployment rate]))
+			        ),
 			        CALCULATE([Unemployment rate]),
 			        ,
 			        ASC,
@@ -133,7 +152,7 @@ table _KPI
 		displayFolder: Economics & Public Finance\Dynamic rank
 		lineageTag: 752305d9-702f-4c38-b212-8fe92da2d239
 
-	measure 'Global economic score' = ```
+	measure 'Global economic performance score' = ```
 			
 			[Fiscal pressure per GDP value (dynamic rank penalized)] +
 			[Government budget balance per GDP value (dynamic rank penalized)] +
@@ -185,17 +204,17 @@ table _KPI
 		displayFolder: Economics & Public Finance\Dynamic rank
 		lineageTag: 9a1dff4f-ffcd-45de-877b-4b46ac19743c
 
-	measure 'Global economic rank' =
+	measure 'Global economic performance rank' =
 			
 			IF(
-			    ISBLANK([Global economic score]),
+			    ISBLANK([Global economic performance score]),
 			    BLANK(),
 			    RANKX(
 			        FILTER(
 			            ALLSELECTED('dim_country'),
-			            NOT ISBLANK([Global economic score])
+			            NOT ISBLANK([Global economic performance score])
 			        ),
-			        CALCULATE([Global economic score]),
+			        CALCULATE([Global economic performance score]),
 			        ,
 			        ASC,
 			        Dense
@@ -210,7 +229,9 @@ table _KPI
 			VAR CurrentRank = [Government debt per GDP value (dynamic rank)]
 			VAR WorstRank = MAXX(ALLSELECTED('dim_country'), [Government debt per GDP value (dynamic rank)])
 			RETURN
-			COALESCE(CurrentRank, WorstRank)
+			IF(ISBLANK([Government debt per GDP value (dynamic rank)]),
+			    WorstRank + 1,
+			    CurrentRank)
 		formatString: 0
 		displayFolder: Economics & Public Finance\Dynamic rank
 		lineageTag: 6f937207-c2f5-4a95-8531-64379a7e1885
@@ -220,7 +241,9 @@ table _KPI
 			VAR CurrentRank = [Fiscal pressure per GDP value (dynamic rank)]
 			VAR WorstRank = MAXX(ALLSELECTED('dim_country'), [Fiscal pressure per GDP value (dynamic rank)])
 			RETURN
-			COALESCE(CurrentRank, WorstRank)
+			IF(ISBLANK([Fiscal pressure per GDP value]),
+			    WorstRank + 1,
+			    CurrentRank)
 		formatString: 0
 		displayFolder: Economics & Public Finance\Dynamic rank
 		lineageTag: d1d921d0-bdbf-4b86-9839-f930a552e1e5
@@ -230,7 +253,9 @@ table _KPI
 			VAR CurrentRank = [GDP per Capita PPP (dynamic rank)]
 			VAR WorstRank = MAXX(ALLSELECTED('dim_country'), [GDP per Capita PPP (dynamic rank)])
 			RETURN
-			COALESCE(CurrentRank, WorstRank)
+			IF(ISBLANK([GDP per Capita PPP (dynamic rank)]),
+			    WorstRank + 1,
+			    CurrentRank)
 		formatString: 0
 		displayFolder: Economics & Public Finance\Dynamic rank
 		lineageTag: 08de4c95-0a2a-4e5c-a497-e36a97915577
@@ -240,7 +265,9 @@ table _KPI
 			VAR CurrentRank = [Government budget balance per GDP value (dynamic rank)]
 			VAR WorstRank = MAXX(ALLSELECTED('dim_country'), [Government budget balance per GDP value (dynamic rank)])
 			RETURN
-			COALESCE(CurrentRank, WorstRank)
+			IF(ISBLANK([Government budget balance per GDP value (dynamic rank)]),
+			    WorstRank + 1,
+			    CurrentRank)
 		formatString: 0
 		displayFolder: Economics & Public Finance\Dynamic rank
 		lineageTag: 33d072fd-b5e9-4a4c-99ec-4a8ee6691ddf
@@ -250,7 +277,9 @@ table _KPI
 			VAR CurrentRank = [Real GDP growth rate (dynamic rank)]
 			VAR WorstRank = MAXX(ALLSELECTED('dim_country'), [Real GDP growth rate (dynamic rank)])
 			RETURN
-			COALESCE(CurrentRank, WorstRank)
+			IF(ISBLANK([Real GDP growth rate (dynamic rank)]),
+			    WorstRank + 1,
+			    CurrentRank)
 		formatString: 0
 		displayFolder: Economics & Public Finance\Dynamic rank
 		lineageTag: b387c77c-d3fd-461c-ab8c-65136bc7d1ff
@@ -260,10 +289,49 @@ table _KPI
 			VAR CurrentRank = [Unemployment rate (dynamic rank)]
 			VAR WorstRank = MAXX(ALLSELECTED('dim_country'), [Unemployment rate (dynamic rank)])
 			RETURN
-			COALESCE(CurrentRank, WorstRank)
+			IF(ISBLANK([Unemployment rate (dynamic rank)]),
+			    WorstRank + 1,
+			    CurrentRank)
 		formatString: 0
 		displayFolder: Economics & Public Finance\Dynamic rank
 		lineageTag: fee0a4bf-e50c-4395-9208-c19f211386cd
+
+	measure 'Life expectancy' = CALCULATE(AVERAGE(fct_global_metrics[Life expectancy]))
+		displayFolder: Health & Well-being
+		lineageTag: 604d7f7f-220b-43fa-9ae8-b465377852d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Life expectancy (dynamic rank)' =
+			
+			IF(
+			    NOT ISBLANK([Life expectancy]),
+			    RANKX(
+			        FILTER(
+			            ALLSELECTED('dim_country'),
+			            NOT ISBLANK(CALCULATE([Life expectancy]))
+			        ),
+			        CALCULATE([Life expectancy]),
+			        ,
+			        DESC,
+			        Dense
+			    )
+			)
+		formatString: 0
+		displayFolder: Health & Well-being\Dynamic rank
+		lineageTag: 17181e11-4038-4267-ae14-b2a1a2b92576
+
+	measure 'Life expectancy (dynamic rank penalized)' =
+			
+			VAR CurrentRank = [Life expectancy (dynamic rank)]
+			VAR WorstRank = MAXX(ALLSELECTED('dim_country'), [Life expectancy (dynamic rank)])
+			RETURN
+			IF(ISBLANK([Life expectancy (dynamic rank)]),
+			    WorstRank + 1,
+			    CurrentRank)
+		formatString: 0
+		displayFolder: Health & Well-being\Dynamic rank
+		lineageTag: 69a56b14-2f0c-41cd-8eba-9d6f90ca4b8c
 
 	column Column1
 		dataType: string

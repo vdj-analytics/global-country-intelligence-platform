@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "606d18e17a1ce0edc54b",
-  "displayName": "Meilleur pays",
-  "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920
-}

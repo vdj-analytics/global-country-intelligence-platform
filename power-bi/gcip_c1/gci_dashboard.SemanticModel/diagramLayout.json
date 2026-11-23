@@ -1,0 +1,85 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 274,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 505,
+            "y": 50.625
+          },
+          "nodeIndex": "fct_global_metrics",
+          "nodeLineageTag": "0bec3546-cf72-40b0-9a24-2992be7a6c58",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1207,
+            "y": 133.625
+          },
+          "nodeIndex": "_KPI",
+          "nodeLineageTag": "5b9eae58-7838-4215-ac15-eb79ebe2a696",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 72.625
+          },
+          "nodeIndex": "dim_country",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 923,
+            "y": 65.625
+          },
+          "nodeIndex": "dim_date",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1491,
+            "y": 98.375
+          },
+          "nodeIndex": "Indicator",
+          "nodeLineageTag": "d9d2ed41-a466-4032-832a-98dc3241acfa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}
