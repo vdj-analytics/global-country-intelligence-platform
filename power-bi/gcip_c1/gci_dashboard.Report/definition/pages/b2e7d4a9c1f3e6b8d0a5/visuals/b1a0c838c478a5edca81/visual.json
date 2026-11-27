@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b1a0c838c478a5edca81",
   "position": {
     "x": 48,
@@ -195,7 +195,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "2005L"
+                                "Value": "2024L"
                               }
                             }
                           ]

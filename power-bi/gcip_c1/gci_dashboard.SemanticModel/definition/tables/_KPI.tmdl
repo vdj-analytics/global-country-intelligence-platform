@@ -97,7 +97,7 @@ table _KPI
 			        ),
 			        CALCULATE([Government budget balance per GDP value]),
 			        ,
-			        ASC,
+			        DESC,
 			        Dense
 			    )
 			)
@@ -750,7 +750,13 @@ table _KPI
 	measure 'Selected theme' =
 			
 			VAR _Order = SELECTEDVALUE(Indicator[Indicator Order])
-			RETURN IF(ISBLANK(_Order), "-", MAXX(FILTER(ALL(Indicator), Indicator[Indicator Order] = _Order), Indicator[Theme]))
+			VAR _ThemeOrder = SELECTEDVALUE(Indicator[Theme Order])
+			RETURN
+			    IF(
+			        NOT ISBLANK(_Order),
+			        MAXX(FILTER(ALL(Indicator), Indicator[Indicator Order] = _Order), Indicator[Theme]),
+			        IF(NOT ISBLANK(_ThemeOrder), MAXX(FILTER(ALL(Indicator), Indicator[Theme Order] = _ThemeOrder), Indicator[Theme]), "-")
+			    )
 		displayFolder: Report helpers
 		lineageTag: 864ef942-4be5-4bcd-8d9f-f7c2a7703c25
 
@@ -768,6 +774,157 @@ table _KPI
 	measure 'Thematic score chart title' = "Thematic score  ·  " & [Selected theme]
 		displayFolder: Report helpers\Evolution
 		lineageTag: e9549ec9-f58c-4e40-a4d5-cf90852a9569
+
+	/// Share of the theme's indicators that have a (baseline) value for the country and year.
+	measure 'Data coverage' =
+			
+			VAR _Theme = SELECTEDVALUE(Indicator[Theme Order])
+			VAR _Items = FILTER(ALL(Indicator[Theme Order], Indicator[Indicator Order]), Indicator[Theme Order] = _Theme)
+			VAR _WithData =
+			    COUNTROWS(
+			        FILTER(
+			            _Items,
+			            VAR _Order = Indicator[Indicator Order]
+			            RETURN NOT ISBLANK(CALCULATE([Selected indicator value], REMOVEFILTERS(Indicator), Indicator[Indicator Order] = _Order, KEEPFILTERS(fct_global_metrics[Data type] = "baseline")))
+			        )
+			    )
+			RETURN IF(NOT ISBLANK(_Theme), DIVIDE(_WithData, COUNTROWS(_Items)))
+		formatString: 0%
+		displayFolder: Report helpers\Ranking
+		lineageTag: 9d9346a9-cc79-4537-ba87-ca972773549e
+
+	/// Rank of the country among all countries for the thematic score of the selected year (1 = best). Only countries with at least 50% data coverage are ranked.
+	measure 'Thematic rank (world)' =
+			
+			VAR _IsEligible = NOT ISBLANK([Thematic score]) && [Data coverage] >= 0.5
+			RETURN
+			    IF(
+			        _IsEligible && NOT ISBLANK(SELECTEDVALUE(dim_country[Country name])),
+			        RANKX(
+			            FILTER(
+			                ALL(dim_country[Country name]),
+			                NOT ISBLANK(dim_country[Country name]) && NOT ISBLANK([Thematic score]) && [Data coverage] >= 0.5
+			            ),
+			            [Thematic score], , DESC, Dense
+			        )
+			    )
+		formatString: 0
+		displayFolder: Report helpers\Ranking
+		lineageTag: 794acaea-e53c-42c4-a390-3de29904010d
+
+	/// Country with the highest thematic score in the selected year, among countries with at least 50% data coverage.
+	measure 'Best country (thematic, world)' =
+			
+			VAR _Eligible =
+			    FILTER(
+			        ALL(dim_country[Country name]),
+			        NOT ISBLANK(dim_country[Country name]) && NOT ISBLANK([Thematic score]) && [Data coverage] >= 0.5
+			    )
+			VAR _Top = TOPN(1, _Eligible, [Thematic score], DESC, dim_country[Country name], ASC)
+			RETURN COALESCE(MAXX(_Top, dim_country[Country name]), "-")
+		displayFolder: Report helpers\Ranking
+		lineageTag: eccff68b-692e-469a-a0cc-0c861ca515e2
+
+	/// Thematic score of the best country of the selected year (eligible countries only).
+	measure 'Best country score (thematic, world)' =
+			
+			VAR _Eligible =
+			    FILTER(
+			        ALL(dim_country[Country name]),
+			        NOT ISBLANK(dim_country[Country name]) && NOT ISBLANK([Thematic score]) && [Data coverage] >= 0.5
+			    )
+			RETURN MAXX(_Eligible, [Thematic score])
+		formatString: 0.0
+		displayFolder: Report helpers\Ranking
+		lineageTag: 0f2bc807-2e35-4feb-ab59-199701e9a681
+
+	/// Average of the four thematic scores (Economics, Health, Governance, Environment) available for the country and year; each theme weighs the same.
+	measure 'Global score' =
+			
+			VAR _Themes = ALL(Indicator[Theme Order])
+			VAR _Scores =
+			    ADDCOLUMNS(
+			        _Themes,
+			        "@Score",
+			            VAR _Theme = Indicator[Theme Order]
+			            RETURN CALCULATE([Thematic score], REMOVEFILTERS(Indicator), Indicator[Theme Order] = _Theme)
+			    )
+			RETURN AVERAGEX(FILTER(_Scores, NOT ISBLANK([@Score])), [@Score])
+		formatString: 0.0
+		displayFolder: Report helpers\Ranking
+		lineageTag: 8438eaaf-88ed-4da5-ad46-225e2cf49202
+
+	/// Share of all 12 indicators that have a (baseline) value for the country and year.
+	measure 'Global data coverage' =
+			
+			VAR _Items = ALL(Indicator[Indicator Order])
+			VAR _WithData =
+			    COUNTROWS(
+			        FILTER(
+			            _Items,
+			            VAR _Order = Indicator[Indicator Order]
+			            RETURN NOT ISBLANK(CALCULATE([Selected indicator value], REMOVEFILTERS(Indicator), Indicator[Indicator Order] = _Order, KEEPFILTERS(fct_global_metrics[Data type] = "baseline")))
+			        )
+			    )
+			RETURN DIVIDE(_WithData, COUNTROWS(_Items))
+		formatString: 0%
+		displayFolder: Report helpers\Ranking
+		lineageTag: 681548c9-ce55-4974-9d8b-0ff582d16a8e
+
+	/// Rank of the country among all countries for the global score of the selected year (1 = best). Only countries with at least 50% of the 12 indicators are ranked.
+	measure 'Global rank (world)' =
+			
+			VAR _IsEligible = NOT ISBLANK([Global score]) && [Global data coverage] >= 0.5
+			RETURN
+			    IF(
+			        _IsEligible && NOT ISBLANK(SELECTEDVALUE(dim_country[Country name])),
+			        RANKX(
+			            FILTER(
+			                ALL(dim_country[Country name]),
+			                NOT ISBLANK(dim_country[Country name]) && NOT ISBLANK([Global score]) && [Global data coverage] >= 0.5
+			            ),
+			            [Global score], , DESC, Dense
+			        )
+			    )
+		formatString: 0
+		displayFolder: Report helpers\Ranking
+		lineageTag: 9d37603c-476f-44b7-a49d-dcf041f18724
+
+	/// Country with the highest global score in the selected year, among countries with at least 50% of the 12 indicators.
+	measure 'Best country (global)' =
+			
+			VAR _Eligible =
+			    FILTER(
+			        ALL(dim_country[Country name]),
+			        NOT ISBLANK(dim_country[Country name]) && NOT ISBLANK([Global score]) && [Global data coverage] >= 0.5
+			    )
+			VAR _Top = TOPN(1, _Eligible, [Global score], DESC, dim_country[Country name], ASC)
+			RETURN COALESCE(MAXX(_Top, dim_country[Country name]), "-")
+		displayFolder: Report helpers\Ranking
+		lineageTag: f83f37e8-800e-448d-b437-ff1b42014375
+
+	/// Dynamic title for the top 10 thematic chart.
+	measure 'Top 10 chart title' = "Top 10  ·  " & [Selected theme] & "  ·  " & [Selected year label]
+		displayFolder: Report helpers\Ranking
+		lineageTag: 4f530ec5-1c81-46d6-bc70-855dde39e496
+
+	/// Global score of the best country of the selected year (countries with at least 50% of the 12 indicators).
+	measure 'Best country score (global)' =
+			
+			VAR _Eligible =
+			    FILTER(
+			        ALL(dim_country[Country name]),
+			        NOT ISBLANK(dim_country[Country name]) && NOT ISBLANK([Global score]) && [Global data coverage] >= 0.5
+			    )
+			RETURN MAXX(_Eligible, [Global score])
+		formatString: 0.0
+		displayFolder: Report helpers\Ranking
+		lineageTag: 9f583de1-832e-49ce-987c-d66606cf1134
+
+	/// Names of the selected countries joined with 'vs', for dynamic titles.
+	measure 'Compared countries' = CONCATENATEX(VALUES(dim_country[Country name]), dim_country[Country name], "  vs  ", dim_country[Country name], ASC)
+		displayFolder: Report helpers\Comparison
+		lineageTag: 3e04c468-8275-4bd9-b7c9-f3746202fdb7
 
 	column Column1
 		dataType: string

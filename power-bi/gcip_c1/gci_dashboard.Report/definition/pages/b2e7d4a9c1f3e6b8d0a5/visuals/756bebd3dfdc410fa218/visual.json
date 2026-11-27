@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "756bebd3dfdc410fa218",
   "position": {
     "x": 48,
@@ -230,7 +230,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''_KPI''[Government debt per GDP value]'"
+                                "Value": "'''_KPI''[Life expectancy]'"
                               }
                             }
                           ]
@@ -258,7 +258,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''_KPI''[Government debt per GDP value]'"
+                                      "Value": "'''_KPI''[Life expectancy]'"
                                     }
                                   }
                                 ]
@@ -282,7 +282,7 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Government debt (% of GDP)"
+                            "0": "Life expectancy"
                           }
                         ]
                       }
