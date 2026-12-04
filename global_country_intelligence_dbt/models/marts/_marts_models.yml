@@ -1,0 +1,131 @@
+version: 2
+
+models:
+  - name: dim_countries
+    description: "Final dimension table containing clean and enriched country reference data, designed for reporting in Power BI and consumption by the AI expatriation agent."
+    columns:
+      - name: country_code
+        description: "Official ISO alpha-3 country code. Primary key of the dimension."
+        tests:
+          - unique
+          - not_null
+
+      - name: country_name
+        description: "Official common name of the country in English."
+        tests:
+          - not_null
+
+      - name: capital_city_name
+        description: "Name of the country's capital city."
+
+      - name: region_name
+        description: "Full standardized geographic region name in English (e.g., Europe & Central Asia), used for regional filtering and grouping."
+        tests:
+          - not_null
+
+      - name: longitude
+        description: "Geographic longitude coordinate of the country or its capital."
+
+      - name: latitude
+        description: "Geographic latitude coordinate of the country or its capital."
+
+  - name: dim_dates
+    description: "Time dimension model generating a complete range of years (from 2000 to 2080), including helper flags for current year filtering and historical analysis."
+    columns:
+      - name: metric_year
+        description: "The calendar year integer. Primary key of the dimension."
+        tests:
+          - unique
+          - not_null
+
+      - name: year_label
+        description: "Human-readable label for the year in French (e.g., 'Année 2026')."
+
+      - name: is_current_year
+        description: "Boolean flag indicating whether the year matches the current calendar year."
+        tests:
+          - not_null
+
+      - name: is_past_or_current
+        description: "Boolean flag indicating whether the year is in the past or is the current year (useful for historical tracking versus projections)."
+        tests:
+          - not_null
+
+
+  - name: fct_global_metrics
+    description: "Final core fact table containing pivoted macroeconomic, demographic, climate, governance, and safety indicators by country, year, and data type, enriched with official GCI definitions, units, and reading directions."
+    columns:
+      - name: country_code
+        description: "Official ISO alpha-3 country code. Part of the composite primary key (grain) of the fact table."
+        tests:
+          - not_null
+
+      - name: metric_year
+        description: "Reference calendar year of the metrics. Part of the composite primary key (grain) of the fact table."
+        tests:
+          - not_null
+
+      - name: data_type
+        description: "Classification of the data type (e.g., 'baseline' or specific projections, noting IMF forecasts cover 2027-2031). Part of the composite primary key (grain)."
+        tests:
+          - not_null
+
+      - name: gdp_per_capita_ppp
+        description: "Annual output per person, converted at purchasing power parity (PPP) to remove price differences between countries. Unit: Current international dollars (PPP). How to read: Higher is better."
+
+      - name: ppp_conversion_factor
+        description: "Purchasing power parity conversion factor."
+
+      - name: fertility_rate
+        description: "Total fertility rate representing the average number of children born to a woman."
+
+      - name: net_migration
+        description: "Net total number of migrants during the period (immigrants minus emigrants)."
+
+      - name: govt_debt_pct_gdp
+        description: "Gross debt of general government as a percentage of GDP. Unit: % of GDP. How to read: Lower is better."
+
+      - name: population_density
+        description: "Population density measured as people per square kilometer of land area."
+
+      - name: control_corruption_index
+        description: "Perception of the extent to which public power is exercised for private gain, including 'capture' of the state by elites. Unit: 0-100 scale. How to read: Higher is better (less corruption)."
+
+      - name: total_population
+        description: "Total population count of the country."
+
+      - name: population_ages_0_14_pct
+        description: "Percentage of the total population aged 0 to 14."
+
+      - name: population_ages_15_64_pct
+        description: "Percentage of the total population aged 15 to 64 (working age)."
+
+      - name: population_ages_65_up_pct
+        description: "Percentage of the total population aged 65 and older."
+
+      - name: life_expectancy
+        description: "Average number of years a newborn would live if the year's mortality rates stayed constant. Unit: Years. How to read: Higher is better."
+
+      - name: ndgain_readiness
+        description: "Readiness component of ND-GAIN: economic, governance and social capacity to use adaptation investments. Unit: Score 0-1. How to read: Higher is better."
+
+      - name: ndgain_score
+        description: "Overall ND-GAIN index score combining a country's vulnerability to climate change and its readiness to adapt. Unit: Score 0-100. How to read: Higher is better (better prepared)."
+
+      - name: unemployment_rate
+        description: "Unemployed people as a share of the labour force. Unit: % of labour force. How to read: Lower is better."
+
+      - name: govt_budget_balance_pct_gdp
+        description: "General government revenue minus expenditure: positive = surplus, negative = deficit. Unit: % of GDP. How to read: Higher is better."
+
+      - name: fiscal_pressure_pct_gdp
+        description: "Total general government revenue, used as a measure of the tax burden. Unit: % of GDP. How to read: Lower is better."
+
+      - name: real_gdp_growth_rate
+        description: "Annual change in GDP volume, excluding inflation. Unit: % per year. How to read: Higher is better."
+
+      - name: societal_safety_security_score
+        description: "Societal safety and security domain of Global Peace Index (crime, political instability, terrorism, refugees, homicides, etc.). Unit: Score 1-5. How to read: Lower is better (safer)."
+
+      - name: water_stress_score
+        description: "Baseline water stress: freshwater withdrawals relative to available renewable supply. Unit: Score 0-5. How to read: Lower is better (less stress)."

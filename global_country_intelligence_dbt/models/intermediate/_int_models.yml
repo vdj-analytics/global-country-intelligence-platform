@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: int_countries
+    description: "Intermediate table containing the enriched country reference data, including standardized English region names, capital cities, and geographic coordinates."
+    columns:
+      - name: country_code
+        description: "Official ISO alpha-3 country code (e.g., FRA, USA). Logical primary key of the model."
+        tests:
+          - unique
+          - not_null
+
+      - name: country_name
+        description: "Official common name of the country in English."
+        tests:
+          - not_null
+
+      - name: capital_city_name
+        description: "Name of the country's capital city."
+
+      - name: region_name
+        description: "Full standardized geographic region name in English (e.g., Europe & Central Asia, Sub-Saharan Africa), mapped from World Bank region codes."
+        tests:
+          - not_null
+
+      - name: longitude
+        description: "Geographic longitude coordinate of the country (or its capital city)."
+
+      - name: latitude
+        description: "Geographic latitude coordinate of the country (or its capital city)."
+
+  - name: int_global_metrics
+    description: "Intermediate consolidation model combining standardized macroeconomic, governance, security, environmental, and climate indicators from multiple sources (World Bank, ND-GAIN, IMF, QoG, WRI)."
+    columns:
+      - name: country_code
+        description: "Official ISO alpha-3 country code linked to the metric."
+        tests:
+          - not_null
+
+      - name: indicator_code
+        description: "Unique technical code identifying the specific metric or indicator (e.g., WGI corruption index, inflation, population ratios)."
+        tests:
+          - not_null
+
+      - name: indicator_name
+        description: "Human-readable name or label of the indicator."
+
+      - name: metric_year
+        description: "Reference year for the recorded metric value."
+        tests:
+          - not_null
+
+      - name: metric_value
+        description: "Normalized numerical value of the indicator (percentages converted to decimals where applicable, missing values handled)."
+
+      - name: source_name
+        description: "Origin source platform of the indicator data (e.g., 'world_bank', 'nd_gain', 'imf', 'qog', 'wri')."
+        tests:
+          - not_null
+
+      - name: data_type
+        description: "Classification of the data type (e.g., 'baseline' or specific projections)."

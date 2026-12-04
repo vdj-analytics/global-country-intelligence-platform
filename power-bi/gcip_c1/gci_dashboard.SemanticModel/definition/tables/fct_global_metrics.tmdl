@@ -101,16 +101,6 @@ table fct_global_metrics
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column 'Government debt per GDP value'
-		dataType: double
-		formatString: 0.00\ %;-0.00\ %;0.00\ %
-		displayFolder: Economics & Public Finance
-		lineageTag: 65c471eb-f3f8-47af-81b5-079aa90abc3f
-		summarizeBy: none
-		sourceColumn: Government debt per GDP value
-
-		annotation SummarizationSetBy = User
-
 	column 'Unemployment rate'
 		dataType: double
 		formatString: 0.00\ %;-0.00\ %;0.00\ %
@@ -244,6 +234,16 @@ table fct_global_metrics
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Government debt per GDP value'
+		dataType: double
+		lineageTag: b39d61b6-b63e-48b2-b6db-ee559cc462b7
+		summarizeBy: sum
+		sourceColumn: Government debt per GDP value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition fct_global_metrics = m
 		mode: import
 		source =
@@ -252,10 +252,9 @@ table fct_global_metrics
 				    country_analytics_Database = Source{[Name="country_analytics",Kind="Database"]}[Data],
 				    main_marts_Schema = country_analytics_Database{[Name="main_marts",Kind="Schema"]}[Data],
 				    fct_global_metrics_Table = main_marts_Schema{[Name="fct_global_metrics",Kind="Table"]}[Data],
-				    #"Renamed Columns" = Table.RenameColumns(fct_global_metrics_Table,{{"country_code", "Country code"}, {"metric_year", "Year"}, {"fertility_rate", "Fertility rate"}, {"net_migration", "Net Migration value"}, {"population_density", "Population density value"}, {"gdp_per_capita_ppp", "GDP per Capita PPP"}, {"govt_debt_pct_gdp_1", "Government debt per GDP value"}, {"unemployment_rate", "Unemployment rate"}, {"govt_budget_balance_pct_gdp", "Government budget balance per GDP value"}, {"ppp_conversion_factor", "Purchasing Power Parity rate"}, {"fiscal_pressure_pct_gdp", "Fiscal pressure per GDP value"}, {"real_gdp_growth_rate", "Real GDP growth rate"}, {"control_corruption_index", "Control corruption score"}, {"total_population", "Total population"}, {"population_ages_0_14_pct", "Population Ages 0-14 %"}, {"population_ages_15_64_pct", "Population Ages 15-64 %"}, {"population_ages_65_up_pct", "Population Ages 65+ %"}, {"life_expectancy", "Life expectancy"}, {"societal_safety_security_score", "Societal safety security score"}, {"water_stress_score", "Water stress score"}, {"data_type", "Data type"}}),
-				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"govt_debt_pct_gdp"})
+				    #"Renamed Columns" = Table.RenameColumns(fct_global_metrics_Table,{{"country_code", "Country code"}, {"metric_year", "Year"}, {"fertility_rate", "Fertility rate"}, {"net_migration", "Net Migration value"}, {"population_density", "Population density value"}, {"gdp_per_capita_ppp", "GDP per Capita PPP"}, {"govt_debt_pct_gdp", "Government debt per GDP value"}, {"unemployment_rate", "Unemployment rate"}, {"govt_budget_balance_pct_gdp", "Government budget balance per GDP value"}, {"ppp_conversion_factor", "Purchasing Power Parity rate"}, {"fiscal_pressure_pct_gdp", "Fiscal pressure per GDP value"}, {"real_gdp_growth_rate", "Real GDP growth rate"}, {"control_corruption_index", "Control corruption score"}, {"total_population", "Total population"}, {"population_ages_0_14_pct", "Population Ages 0-14 %"}, {"population_ages_15_64_pct", "Population Ages 15-64 %"}, {"population_ages_65_up_pct", "Population Ages 65+ %"}, {"life_expectancy", "Life expectancy"}, {"societal_safety_security_score", "Societal safety security score"}, {"water_stress_score", "Water stress score"}, {"data_type", "Data type"}})
 				in
-				    #"Removed Columns"
+				    #"Renamed Columns"
 
 	annotation PBI_NavigationStepName = Navigation
 

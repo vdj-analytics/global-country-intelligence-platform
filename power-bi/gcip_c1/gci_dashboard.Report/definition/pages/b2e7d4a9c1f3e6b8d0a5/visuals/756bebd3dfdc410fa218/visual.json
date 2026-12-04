@@ -230,7 +230,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''_KPI''[Life expectancy]'"
+                                "Value": "'''_KPI''[Government debt per GDP value]'"
                               }
                             }
                           ]
@@ -258,7 +258,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''_KPI''[Life expectancy]'"
+                                      "Value": "'''_KPI''[Government debt per GDP value]'"
                                     }
                                   }
                                 ]
@@ -282,7 +282,7 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Life expectancy"
+                            "0": "Government debt (% of GDP)"
                           }
                         ]
                       }

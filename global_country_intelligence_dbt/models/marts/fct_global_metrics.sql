@@ -12,7 +12,6 @@ select
     max(case when indicator_code = 'PA.NUS.PPP' then metric_value end) as ppp_conversion_factor,
     max(case when indicator_code = 'SP.DYN.TFRT.IN' then metric_value end) as fertility_rate,
     max(case when indicator_code = 'SM.POP.NETM' then metric_value end) as net_migration,
-    max(case when indicator_code = 'GC.DOD.TOTL.GD.ZS' then metric_value end) as govt_debt_pct_gdp,
     max(case when indicator_code = 'EN.POP.DNST' then metric_value end) as population_density,
     max(case when indicator_code = 'GOV_WGI_CC_SC' then metric_value end) as control_corruption_index,
     max(case when indicator_code = 'SP.POP.TOTL' then metric_value end) as total_population,
