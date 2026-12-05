@@ -14,3 +14,6 @@ global_country_intelligence_dbt/logs/
 
 # Configuration IDE
 .vscode/
+
+# Autre fichier
+agent_app/.streamlit/
