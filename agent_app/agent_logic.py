@@ -103,7 +103,7 @@ def get_schema_description(manifest_path: str = "../global_country_intelligence_
     - Valid values for data_type are strictly 'baseline' (historical/past data) and 'projection' (future/forecast data).
     - Filter on data_type = 'baseline' unless the user explicitly asks for forecasts/projections ('FORECAST').
     - Filter on metric_year = 2024 unless the user explicitly asks for forecasts/projections ('FORECAST').
-    - Default year rule: If the user does NOT specify a year or time period, filter year 2025
+    - Default year rule: If the user does NOT specify a year or time period, filter year 2024
     - Higher is better (ORDER BY ... DESC): gdp_per_capita_ppp, life_expectancy, ndgain_score
     - Lower is better (ORDER BY ... ASC): societal_safety_security_score, unemployment_rate, water_stress_score
     - - Always filter out NULL values on the target metric(s) used in ORDER BY or SELECT (e.g., WHERE metric_column IS NOT NULL).
