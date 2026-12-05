@@ -6,6 +6,7 @@ import pandas as pd
 from pathlib import Path
 from agent_logic import get_db_connection, get_schema_description, get_llm_client
 import time
+import traceback
 
 DB_PATH = "../country_analytics.duckdb" 
 
@@ -35,7 +36,7 @@ with st.sidebar:
     # Sélecteur pour comparer les LLM
     selected_provider = st.selectbox(
         "Select LLM Provider:",
-        ["Google Gemini (Hydrogen)", "Mistral AI (Small)"]
+        ["Google Gemini (Hydrogen)", "Groq (GPT-OSS 120B)"]
     )
     
     # Zone de texte où l'utilisateur écrit sa recherche en langage naturel
@@ -84,6 +85,7 @@ if run_btn and user_prompt:
         
     except Exception as e:
         st.error(f"An error occurred during execution: {e}")
+        st.code(traceback.format_exc())
 
 elif run_btn:
     st.warning("Please enter a description for your relocation project in the sidebar.")

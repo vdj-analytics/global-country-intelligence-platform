@@ -6,10 +6,12 @@ import streamlit as st
 from google import genai
 from openai import OpenAI
 
+
 class LLMProvider:
     """Abstract base class to unify different LLM providers for Text-to-SQL tasks."""
     def generate_sql(self, prompt: str, schema_context: str) -> str:
         raise NotImplementedError
+
 
 class GeminiProvider(LLMProvider):
     def __init__(self, api_key: str, model_name: str = "gemini-4-hydrogen"):
@@ -30,6 +32,7 @@ class GeminiProvider(LLMProvider):
             contents=f"{system_prompt}\n\nUser request: {prompt}"
         )
         return response.text.replace("```sql", "").replace("```", "").strip()
+
 
 class OpenAICompatibleProvider(LLMProvider):
     def __init__(self, api_key: str, base_url: str, model_name: str):
@@ -53,11 +56,13 @@ class OpenAICompatibleProvider(LLMProvider):
         )
         return response.choices[0].message.content.replace("```sql", "").replace("```", "").strip()
 
+
 # --- Utility Functions ---
 
 def get_db_connection(db_path: str = "../country_analytics.duckdb"):
     """Establish a read-only connection to the DuckDB database."""
     return duckdb.connect(db_path, read_only=True)
+
 
 def get_schema_description(manifest_path: str = "../global_country_intelligence_dbt/target/manifest.json") -> str:
     """
@@ -101,22 +106,52 @@ def get_schema_description(manifest_path: str = "../global_country_intelligence_
     - Default year rule: If the user does NOT specify a year or time period, filter year 2025
     - Higher is better (ORDER BY ... DESC): gdp_per_capita_ppp, life_expectancy, ndgain_score
     - Lower is better (ORDER BY ... ASC): societal_safety_security_score, unemployment_rate, water_stress_score
+    - - Always filter out NULL values on the target metric(s) used in ORDER BY or SELECT (e.g., WHERE metric_column IS NOT NULL).
     """)
 
     return "\n".join(schema_lines)
 
+
 def get_llm_client(provider_name: str) -> LLMProvider:
     """Factory function to dynamically instantiate the selected LLM provider using Streamlit secrets."""
+    
     if provider_name == "Google Gemini (Hydrogen)":
-        api_key = st.secrets.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
+        api_key = st.secrets.get("GEMINI_API_KEY") 
         return GeminiProvider(api_key=api_key, model_name="gemini-4-hydrogen")
     
+
     elif provider_name == "Mistral AI (Small)":
-        api_key = st.secrets.get("MISTRAL_API_KEY") or os.getenv("MISTRAL_API_KEY")
+        api_key = os.getenv("MISTRAL_API_KEY") 
+        
+        if not api_key:
+            raise ValueError("La clé MISTRAL_API_KEY est manquante (ni dans l'environnement ni dans st.secrets).")
+
+        raw_base_url = (
+            os.getenv("MISTRAL_BASE_URL")
+            or st.secrets.get("MISTRAL_BASE_URL")
+            or "https://api.mistral.ai/v1"
+        ).strip()
+        
+        if not raw_base_url.startswith(("http://", "https://")):
+            raw_base_url = f"https://{raw_base_url}"
+
         return OpenAICompatibleProvider(
             api_key=api_key,
-            base_url="[https://api.mistral.ai/v1](https://api.mistral.ai/v1)",
-            model_name="mistral-small-latest"
+            base_url=raw_base_url,
+            model_name="mistral-small-latest",
         )
+    
+    elif provider_name == "Groq (GPT-OSS 120B)":
+        api_key = st.secrets.get("GROQ_API_KEY")
+        
+        if not api_key:
+            raise ValueError("La clé GROQ_API_KEY est manquante (ni dans st.secrets ni dans l'environnement).")
+
+        return OpenAICompatibleProvider(
+            api_key=api_key,
+            base_url="https://api.groq.com/openai/v1",
+            model_name="openai/gpt-oss-120b",
+        )
+
     else:
         raise ValueError(f"Unknown LLM provider: {provider_name}")
