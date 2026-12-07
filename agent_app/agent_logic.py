@@ -102,11 +102,13 @@ def get_schema_description(manifest_path: str = "../global_country_intelligence_
     - Always join main_marts.fct_global_metrics with main_marts.dim_countries on country_code to display country_name.
     - Valid values for data_type are strictly 'baseline' (historical/past data) and 'projection' (future/forecast data).
     - Filter on data_type = 'baseline' unless the user explicitly asks for forecasts/projections ('FORECAST').
-    - Filter on metric_year = 2024 unless the user explicitly asks for forecasts/projections ('FORECAST').
-    - Default year rule: If the user does NOT specify a year or time period, filter year 2024
+    - By default, for historical/baseline data, filter on the latest available year for the selected metric(s) using a subquery or CTE such as `WHERE year = (SELECT MAX(year) FROM ... WHERE metric_col IS NOT NULL)` (or `data_type = 'baseline'` with the latest available year).
     - Higher is better (ORDER BY ... DESC): gdp_per_capita_ppp, life_expectancy, ndgain_score
     - Lower is better (ORDER BY ... ASC): societal_safety_security_score, unemployment_rate, water_stress_score
-    - - Always filter out NULL values on the target metric(s) used in ORDER BY or SELECT (e.g., WHERE metric_column IS NOT NULL).
+    - Always filter out NULL values on the target metric(s) used in ORDER BY or SELECT (e.g., WHERE metric_column IS NOT NULL).
+    - Multi-criteria & thematic prompts: When the user asks for a broad concept such as "economic health" or "economy", do NOT rely on a single column (like gdp_per_capita_ppp) alone. Select all relevant economic columns available in the schema (e.g., gdp_per_capita_ppp, unemployment_rate, and any other economic/growth/inflation/income columns present in the mart) and combine them cleanly (e.g., normalized z-score / min-max score or a multi-criteria ORDER BY with proper ASC/DESC directions).
+    - Always filter out NULLs (IS NOT NULL) on every column used in scoring, filtering, or ORDER BY.
+    - Avoid over-filtering with too many simultaneous IS NOT NULL conditions: when combining multiple indicators into a composite score, do NOT require every secondary column to be non-null in the WHERE clause if that can empty the result set. Require non-null only on core indicator(s) (such as gdp_per_capita_ppp) and the latest year where those indicators exist, compute min-max normalization over non-null values of each metric, and average only the available (non-null) normalized scores for each country.
     """)
 
     return "\n".join(schema_lines)

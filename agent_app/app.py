@@ -9,7 +9,9 @@ import plotly.express as px
 from pathlib import Path
 from agent_logic import get_db_connection, get_schema_description, get_llm_client
 
-DB_PATH = "../country_analytics.duckdb"
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_PATH = BASE_DIR / "country_analytics.duckdb" 
 
 # Streamlit page configuration
 st.set_page_config(
@@ -41,7 +43,7 @@ st.markdown(
 )
 
 st.title("🌍 AI Expatriation Advisor")
-st.caption("Compare LLM providers on Text-to-SQL over DuckDB & dbt mart models.")
+st.caption("Helps you determine which country is best for you based on multiple data points (economic, financial, governance, security, environment).")
 
 if "last_result" not in st.session_state:
     st.session_state["last_result"] = None
@@ -57,22 +59,41 @@ with st.sidebar:
         st.session_state.prompt_input = "I'm searching for the safest country in the world."
 
     st.markdown("**Quick prompts:**")
+
     col_p1, col_p2 = st.columns(2)
-    if col_p1.button("🛡️ Safest", use_container_width=True):
-        st.session_state.prompt_input = "I'm searching for the safest country in the world."
-    if col_p2.button("📈 Best GDP", use_container_width=True):
-        st.session_state.prompt_input = "Top 5 countries with highest GDP per capita and low unemployment."
-    if col_p1.button("❤️ Health", use_container_width=True):
-        st.session_state.prompt_input = "Top 10 countries with the highest life expectancy."
-    if col_p2.button("💼 Best employment", use_container_width=True):
-        st.session_state.prompt_input = "Top 5 countries with the lowest unemployment rate."
+    if col_p1.button("💰 Economic Health", use_container_width=True):
+        st.session_state.prompt_input = (
+            "Top 10 countries with the best overall economic health, combining all relevant economic indicators."
+        )
+    if col_p2.button("💼 Employment & GDP", use_container_width=True):
+        st.session_state.prompt_input = (
+            "Top 10 countries with the lowest unemployment rate and highest GDP per capita."
+        )
+    col_p3, col_p4 = st.columns(2)
+    if col_p3.button("🛡️ Safety", use_container_width=True):
+        st.session_state.prompt_input = (
+            "Top 10 safest countries in the world based on societal safety and security."
+        )
+    if col_p4.button("⚖️ Governance", use_container_width=True):
+        st.session_state.prompt_input = (
+            "Top 15 countries with the lowest corruption."
+        )
+    col_p5, col_p6 = st.columns(2)
+    if col_p5.button("🌱 Environment", use_container_width=True):
+        st.session_state.prompt_input = (
+            "Top 15 countries least vulnerable to climate change."
+        )
+    if col_p6.button("❤️ Health", use_container_width=True):
+        st.session_state.prompt_input = (
+            "Top 10 countries with the highest life expectancy."
+        )
 
     user_prompt = st.text_area(
         "Describe your relocation project:",
         key="prompt_input",
         height=110,
     )
-    run_btn = st.button("🚀 Run Recommendation", type="primary", use_container_width=True)
+    run_btn = st.button("🚀 Run Recommendation", type="primary", width='stretch')
 
 if run_btn and user_prompt.strip():
     try:
@@ -124,6 +145,10 @@ if res is not None:
 
     if df_result.empty:
         st.warning("Aucune ligne retournée pour cette requête.")
+        
+        with st.expander("💻 Requête SQL & Performances", expanded=df_result.empty):
+            st.code(sql_query, language="sql")
+
     else:
         top_row = df_result.iloc[0]
 
@@ -141,7 +166,7 @@ if res is not None:
 
         # Carte KPI mise en avant pour le #1 match
         with st.container(border=True):
-            st.caption("🏆 MEILLEUR MATCH SELON VOS CRITÈRES")
+            st.caption("🏆 BEST MATCH BASED ON YOUR CRITERIA")
             k1, k2, k3 = st.columns([2, 2, 1])
 
             with k1:
@@ -161,21 +186,21 @@ if res is not None:
                     st.metric(label=clean_label, value=formatted_val)
 
             with k3:
-                st.metric(label="Rang", value="#1")
+                st.metric(label="Rank", value="#1")
                 if "metric_year" in df_result.columns and pd.notna(top_row["metric_year"]):
                     st.caption(f"Année : {int(top_row['metric_year'])}")
 
         st.divider()
 
         # Tableau complet + graphique
-        tab_res, tab_sql = st.tabs(["📊 Classement complet & Graphique", "💻 Requête SQL"])
+        tab_res, tab_sql = st.tabs(["📊 Full ranking & chart", "💻 Technical request"])
 
         with tab_res:
-            st.dataframe(df_result, use_container_width=True, hide_index=True)
+            st.dataframe(df_result, width='stretch', hide_index=True)
 
             if score_cols:
                 selected_metric = st.selectbox(
-                    "Comparer les pays sur la métrique :",
+                    "Compare countries based on the metric: ",
                     score_cols,
                     key="bar_metric_select",
                     format_func=lambda col: col.replace("_", " ").title(),
@@ -196,7 +221,7 @@ if res is not None:
 
             if loc_col and score_cols:
                 map_metric = st.selectbox(
-                    "Métrique affichée sur la carte :",
+                    "Metric displayed on the map: :",
                     score_cols,
                     key="map_metric_select",
                     format_func=lambda col: col.replace("_", " ").title(),
@@ -221,7 +246,7 @@ if res is not None:
                     margin=dict(l=0, r=0, t=40, b=0),
                     geo=dict(showframe=False, showcoastlines=True, projection_type="natural earth"),
                 )
-                st.plotly_chart(fig_map, use_container_width=True)
+                st.plotly_chart(fig_map, width='stretch')
             else:
                 st.info("Ajoute une colonne pays (`country_code` ou `country_name`) et une métrique numérique pour afficher la carte.")
 

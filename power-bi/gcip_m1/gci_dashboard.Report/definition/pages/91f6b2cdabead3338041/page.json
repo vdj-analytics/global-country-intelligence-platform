@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "91f6b2cdabead3338041",
-  "displayName": "Evolution for a country",
-  "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920
-}
