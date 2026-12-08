@@ -6,6 +6,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+import re
 
 try:
     from agent_app.agent_logic import get_db_connection, get_llm_client, get_schema_description
@@ -65,29 +66,29 @@ with st.sidebar:
     st.markdown("**Quick prompts:**")
 
     col_p1, col_p2 = st.columns(2)
-    if col_p1.button("💰 Economic Health", use_container_width=True):
+    if col_p1.button("💰 Economic Health", width='stretch'):
         st.session_state.prompt_input = (
             "Top 10 countries with the best overall economic health, combining all relevant economic indicators."
         )
-    if col_p2.button("💼 Employment & GDP", use_container_width=True):
+    if col_p2.button("💼 Employment & GDP", width='stretch'):
         st.session_state.prompt_input = (
             "Top 10 countries with the lowest unemployment rate and highest GDP per capita."
         )
     col_p3, col_p4 = st.columns(2)
-    if col_p3.button("🛡️ Safety", use_container_width=True):
+    if col_p3.button("🛡️ Safety", width='stretch'):
         st.session_state.prompt_input = (
             "Top 10 safest countries in the world based on societal safety and security."
         )
-    if col_p4.button("⚖️ Governance", use_container_width=True):
+    if col_p4.button("⚖️ Governance", width='stretch'):
         st.session_state.prompt_input = (
             "Top 15 countries with the lowest corruption."
         )
     col_p5, col_p6 = st.columns(2)
-    if col_p5.button("🌱 Environment", use_container_width=True):
+    if col_p5.button("🌱 Environment", width='stretch'):
         st.session_state.prompt_input = (
             "Top 15 countries least vulnerable to climate change."
         )
-    if col_p6.button("❤️ Health", use_container_width=True):
+    if col_p6.button("❤️ Health", width='stretch'):
         st.session_state.prompt_input = (
             "Top 10 countries with the highest life expectancy."
         )
@@ -97,7 +98,7 @@ with st.sidebar:
         key="prompt_input",
         height=110,
     )
-    run_btn = st.button("🚀 Run Recommendation", type="primary", use_container_width=True)
+    run_btn = st.button("🚀 Run Recommendation", type="primary", width='stretch')
 
 if run_btn and user_prompt.strip():
     try:
@@ -200,7 +201,7 @@ if res is not None:
         tab_res, tab_sql = st.tabs(["📊 Full ranking & chart", "💻 Technical request"])
 
         with tab_res:
-            st.dataframe(df_result, use_container_width=True, hide_index=True)
+            st.dataframe(df_result, width='stretch', hide_index=True)
 
             if score_cols:
                 selected_metric = st.selectbox(
@@ -249,7 +250,7 @@ if res is not None:
                     margin=dict(l=0, r=0, t=40, b=0),
                     geo=dict(showframe=False, showcoastlines=True, projection_type="natural earth"),
                 )
-                st.plotly_chart(fig_map, use_container_width=True)
+                st.plotly_chart(fig_map, width='stretch')
             else:
                 st.info("Ajoute une colonne pays (`country_code` ou `country_name`) et une métrique numérique pour afficher la carte.")
 

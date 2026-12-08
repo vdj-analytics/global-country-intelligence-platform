@@ -65,14 +65,18 @@ class OpenAICompatibleProvider(LLMProvider):
 
 # --- Utility Functions ---
 
-
 def get_db_connection(db_path: str | Path):
     """Establish a read-only connection to the DuckDB database."""
     resolved_db_path = Path(db_path)
     if not resolved_db_path.exists():
         raise FileNotFoundError(f"DuckDB database not found at: {resolved_db_path}")
-    return duckdb.connect(str(resolved_db_path), read_only=True)
-
+    # Disable external access so LLM-generated SQL cannot read server files
+    # (e.g. secrets.toml or /proc/self/environ, which exposes the API keys)
+    return duckdb.connect(
+        str(resolved_db_path),
+        read_only=True,
+        config={"enable_external_access": False},
+    )
 
 def get_schema_description(manifest_path: str | Path) -> str:
     """
@@ -123,44 +127,31 @@ def get_schema_description(manifest_path: str | Path) -> str:
     return "\n".join(schema_lines)
 
 
+def _get_secret(name: str) -> str | None:
+    """Read from st.secrets first (Streamlit Cloud or local secrets.toml), then fall back to environment variables."""
+    try:
+        value = st.secrets.get(name)
+    except Exception:  # No secrets.toml found locally
+        value = None
+    return value or os.getenv(name)
+
+
 def get_llm_client(provider_name: str) -> LLMProvider:
-    """Factory function to dynamically instantiate the selected LLM provider using Streamlit secrets."""
+    """Factory function that instantiates the selected LLM provider."""
     if provider_name == "Google Gemini (Hydrogen)":
-        api_key = st.secrets.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
+        api_key = _get_secret("GEMINI_API_KEY")
         if not api_key:
-            raise ValueError("La clé GEMINI_API_KEY est manquante (ni dans st.secrets ni dans l'environnement).")
+            raise ValueError("Missing GEMINI_API_KEY (not found in st.secrets or environment).")
         return GeminiProvider(api_key=api_key, model_name="gemini-4-hydrogen")
 
-    elif provider_name == "Mistral AI (Small)":
-        api_key = os.getenv("MISTRAL_API_KEY") or st.secrets.get("MISTRAL_API_KEY")
+    if provider_name == "Groq (GPT-OSS 120B)":
+        api_key = _get_secret("GROQ_API_KEY")
         if not api_key:
-            raise ValueError("La clé MISTRAL_API_KEY est manquante (ni dans l'environnement ni dans st.secrets).")
-
-        raw_base_url = (
-            os.getenv("MISTRAL_BASE_URL")
-            or st.secrets.get("MISTRAL_BASE_URL")
-            or "[https://api.mistral.ai/v1](https://api.mistral.ai/v1)"
-        ).strip()
-
-        if not raw_base_url.startswith(("http://", "https://")):
-            raw_base_url = f"https://{raw_base_url}"
-
+            raise ValueError("Missing GROQ_API_KEY (not found in st.secrets or environment).")
         return OpenAICompatibleProvider(
             api_key=api_key,
-            base_url=raw_base_url,
-            model_name="mistral-small-latest",
-        )
-
-    elif provider_name == "Groq (GPT-OSS 120B)":
-        api_key = st.secrets.get("GROQ_API_KEY") or os.getenv("GROQ_API_KEY")
-        if not api_key:
-            raise ValueError("La clé GROQ_API_KEY est manquante (ni dans st.secrets ni dans l'environnement).")
-
-        return OpenAICompatibleProvider(
-            api_key=api_key,
-            base_url="[https://api.groq.com/openai/v1](https://api.groq.com/openai/v1)",
+            base_url="https://api.groq.com/openai/v1",
             model_name="openai/gpt-oss-120b",
         )
 
-    else:
-        raise ValueError(f"Unknown LLM provider: {provider_name}")
+    raise ValueError(f"Unknown LLM provider: {provider_name}")
