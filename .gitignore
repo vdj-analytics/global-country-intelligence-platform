@@ -4,7 +4,6 @@ venv/
 __pycache__/
 
 # Base de données DuckDB locale
-*.duckdb
 *.duckdb.wal
 
 # Fichiers de build et logs dbt
