@@ -1,23 +1,27 @@
 # Manage the user interface using Streamlit (the form, and the display of tables and results).
 
-import streamlit as st
-import duckdb
-import pandas as pd
 import time
-import traceback
-import plotly.express as px
 from pathlib import Path
-from agent_logic import get_db_connection, get_schema_description, get_llm_client
+
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+
+try:
+    from agent_app.agent_logic import get_db_connection, get_llm_client, get_schema_description
+except ModuleNotFoundError:
+    from agent_logic import get_db_connection, get_llm_client, get_schema_description
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DB_PATH = BASE_DIR / "country_analytics.duckdb" 
+DB_PATH = BASE_DIR / "country_analytics.duckdb"
+MANIFEST_PATH = BASE_DIR / "global_country_intelligence_dbt" / "target" / "manifest.json"
 
 # Streamlit page configuration
 st.set_page_config(
     page_title="Expatriation Advisor - AI Agent",
     page_icon="🌍",
-    layout="wide"
+    layout="wide",
 )
 
 st.markdown(
@@ -93,13 +97,13 @@ with st.sidebar:
         key="prompt_input",
         height=110,
     )
-    run_btn = st.button("🚀 Run Recommendation", type="primary", width='stretch')
+    run_btn = st.button("🚀 Run Recommendation", type="primary", use_container_width=True)
 
 if run_btn and user_prompt.strip():
     try:
         with st.status("Analyzing your relocation project...", expanded=True) as status:
             st.write("1. Loading database schema & rules...")
-            schema_context = get_schema_description()
+            schema_context = get_schema_description(MANIFEST_PATH)
 
             st.write(f"2. Generating SQL query via **{selected_provider}**...")
             llm = get_llm_client(selected_provider)
@@ -108,9 +112,11 @@ if run_btn and user_prompt.strip():
             t1 = time.perf_counter()
 
             st.write("3. Running query against our database...")
-            conn = get_db_connection()
-            df_result = conn.execute(sql_query).df()
-            conn.close()
+            conn = get_db_connection(DB_PATH)
+            try:
+                df_result = conn.execute(sql_query).df()
+            finally:
+                conn.close()
             t2 = time.perf_counter()
 
             llm_ms = (t1 - t0) * 1000
@@ -131,8 +137,10 @@ if run_btn and user_prompt.strip():
                 expanded=False,
             )
 
-    except Exception as exc:
-        st.error(f"An error occurred during execution: {exc}")
+    except Exception as exc:  
+        st.error(f"An error occurred during execution: {type(exc).__name__}: {exc}")
+        if exc.__cause__ is not None:
+            st.caption(f"Cause : {type(exc.__cause__).__name__}: {exc.__cause__}")
 
 # Affichage persistant des résultats (survit aux interactions sur les selectbox)
 res = st.session_state.get("last_result")
@@ -145,26 +153,23 @@ if res is not None:
 
     if df_result.empty:
         st.warning("Aucune ligne retournée pour cette requête.")
-        
-        with st.expander("💻 Requête SQL & Performances", expanded=df_result.empty):
+
+        with st.expander("💻 Requête SQL & Performances", expanded=True):
             st.code(sql_query, language="sql")
 
     else:
         top_row = df_result.iloc[0]
 
-        # Détection dynamique des colonnes clés
         country_col = next(
             (c for c in ["country_name", "country", "name"] if c in df_result.columns),
             df_result.columns[0],
         )
         numeric_cols = df_result.select_dtypes(include="number").columns.tolist()
-        # On évite d'utiliser 'metric_year' comme score principal si d'autres métriques existent
         score_cols = [c for c in numeric_cols if c != "metric_year"] or numeric_cols
 
         top_country = top_row[country_col]
         primary_metric = score_cols[0] if score_cols else None
 
-        # Carte KPI mise en avant pour le #1 match
         with st.container(border=True):
             st.caption("🏆 BEST MATCH BASED ON YOUR CRITERIA")
             k1, k2, k3 = st.columns([2, 2, 1])
@@ -192,11 +197,10 @@ if res is not None:
 
         st.divider()
 
-        # Tableau complet + graphique
         tab_res, tab_sql = st.tabs(["📊 Full ranking & chart", "💻 Technical request"])
 
         with tab_res:
-            st.dataframe(df_result, width='stretch', hide_index=True)
+            st.dataframe(df_result, use_container_width=True, hide_index=True)
 
             if score_cols:
                 selected_metric = st.selectbox(
@@ -208,7 +212,6 @@ if res is not None:
                 chart_df = df_result.set_index(country_col)[selected_metric]
                 st.bar_chart(chart_df)
 
-            # Choix automatique de la colonne géographique pour Plotly
             if "country_code" in df_result.columns:
                 loc_col = "country_code"
                 loc_mode = "ISO-3"
@@ -221,7 +224,7 @@ if res is not None:
 
             if loc_col and score_cols:
                 map_metric = st.selectbox(
-                    "Metric displayed on the map: :",
+                    "Metric displayed on the map:",
                     score_cols,
                     key="map_metric_select",
                     format_func=lambda col: col.replace("_", " ").title(),
@@ -246,7 +249,7 @@ if res is not None:
                     margin=dict(l=0, r=0, t=40, b=0),
                     geo=dict(showframe=False, showcoastlines=True, projection_type="natural earth"),
                 )
-                st.plotly_chart(fig_map, width='stretch')
+                st.plotly_chart(fig_map, use_container_width=True)
             else:
                 st.info("Ajoute une colonne pays (`country_code` ou `country_name`) et une métrique numérique pour afficher la carte.")
 
