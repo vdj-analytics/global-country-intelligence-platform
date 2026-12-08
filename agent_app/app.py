@@ -12,6 +12,10 @@ try:
     from agent_app.agent_logic import get_db_connection, get_llm_client, get_schema_description
 except ModuleNotFoundError:
     from agent_logic import get_db_connection, get_llm_client, get_schema_description
+try:
+    from agent_app.auth import check_password
+except ModuleNotFoundError:
+    from auth import check_password
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -24,6 +28,11 @@ st.set_page_config(
     page_icon="🌍",
     layout="wide",
 )
+
+# Stop rendering the app until the user is authenticated
+if not check_password():
+    st.stop()
+
 
 st.markdown(
     """
