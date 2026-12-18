@@ -6,7 +6,7 @@ An end-to-end analytics project that compares countries on economy, public finan
 
 **🚀 Live demo:** [AI Expatriation Advisor on Streamlit Cloud](https://gcip-ai-agent.streamlit.app/) (password-protected, access on request)
 
-![Power BI dashboard – Country comparison page: GDP per capita (PPP) ranking of countries for 2024](docs/image/screenshot_power-bi_page_1.png)
+![Power BI dashboard – Country comparison page: GDP per capita (PPP) ranking of countries for 2024](docs/Power-BI-report/screenshot_power-bi_page_1.png)
 
 ---
 
@@ -125,12 +125,12 @@ The report is in [`power-bi/gcip_c1/`](power-bi/gcip_c1/) and is stored in **PBI
 
 <table>
   <tr>
-    <td width="50%"><a href="docs/image/screenshot_power-bi_page_1.png"><img src="docs/image/screenshot_power-bi_page_1.png" alt="Country comparison page: countries ranked by GDP per capita (PPP) with KPI tiles and a detail table"></a><br><sub><b>Country comparison</b></sub></td>
-    <td width="50%"><a href="docs/image/screenshot_power-bi_page_2.png"><img src="docs/image/screenshot_power-bi_page_2.png" alt="Country evolution page: observed and projected values over time and thematic score trend for one country"></a><br><sub><b>Country evolution</b></sub></td>
+    <td width="50%"><a href="docs/Power-BI-report/screenshot_power-bi_page_1.png"><img src="docs/Power-BI-report/screenshot_power-bi_page_1.png" alt="Country comparison page: countries ranked by GDP per capita (PPP) with KPI tiles and a detail table"></a><br><sub><b>Country comparison</b></sub></td>
+    <td width="50%"><a href="docs/Power-BI-report/screenshot_power-bi_page_2.png"><img src="docs/Power-BI-report/screenshot_power-bi_page_2.png" alt="Country evolution page: observed and projected values over time and thematic score trend for one country"></a><br><sub><b>Country evolution</b></sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="docs/image/screenshot_power-bi_page_3.png"><img src="docs/image/screenshot_power-bi_page_3.png" alt="Best countries page: best country overall and by theme, global ranking and top 10 for the selected theme"></a><br><sub><b>Best countries</b></sub></td>
-    <td width="50%"><a href="docs/image/screenshot_power-bi_page_4.png"><img src="docs/image/screenshot_power-bi_page_4.png" alt="Country vs country page: France, Italy, Spain and Sweden compared by global score, score by theme and indicator matrix"></a><br><sub><b>Country vs country</b></sub></td>
+    <td width="50%"><a href="docs/Power-BI-report/screenshot_power-bi_page_3.png"><img src="docs/Power-BI-report/screenshot_power-bi_page_3.png" alt="Best countries page: best country overall and by theme, global ranking and top 10 for the selected theme"></a><br><sub><b>Best countries</b></sub></td>
+    <td width="50%"><a href="docs/Power-BI-report/screenshot_power-bi_page_4.png"><img src="docs/Power-BI-report/screenshot_power-bi_page_4.png" alt="Country vs country page: France, Italy, Spain and Sweden compared by global score, score by theme and indicator matrix"></a><br><sub><b>Country vs country</b></sub></td>
   </tr>
 </table>
 
@@ -148,6 +148,15 @@ The report is in [`power-bi/gcip_c1/`](power-bi/gcip_c1/) and is stored in **PBI
 [`agent_app/`](agent_app/) is a Streamlit app, *AI Expatriation Advisor*, that turns a plain-English question into a DuckDB SQL query and answers it from the marts.
 
 👉 **Try it online:** [gcip-ai-agent.streamlit.app](https://gcip-ai-agent.streamlit.app/) — deployed on Streamlit Community Cloud, password-protected (access on request).
+
+![AI agent demo: a plain-English question is turned into a SQL query, then answered with a ranking table, a chart and a world map](docs/AI-agent/agent-IA_text-to-sql.gif)
+
+<details>
+<summary>Home screen of the app</summary>
+
+![AI Expatriation Advisor home screen: LLM provider selector, quick prompts and relocation project input](docs/AI-agent/screenshot_streamlit-app.png)
+
+</details>
 
 **How it works**
 
@@ -278,7 +287,7 @@ streamlit run app.py
 
 ```text
 global-country-intelligence-platform/
-├── docs/image/                   # Dashboard screenshots used in this README
+├── docs/                         # README media: Power BI report screenshots, AI agent GIF and screenshot
 ├── scripts/                      # Python ingestion scripts (one per source)
 ├── data/raw/                     # Raw source files (IMF, QoG, WRI)
 ├── global_country_intelligence_dbt/
